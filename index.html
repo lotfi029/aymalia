@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أيماليا | للتعليم والتأهيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --navy:#17405F;--navy2:#1F5479;--teal:#3FAE9B;--teal-d:#267A6C;--gold:#E5A33D;--ink:#0E2A40;
+  --bg:#FFFFFF;--bg2:#F5F8FA;--surface:#FFFFFF;--surface2:#F3F7F8;--text:#0E2A40;--muted:#5A6B78;--line:#E4EAEE;
+  --brand:#17405F;--accent:#267A6C;--soft-teal:#EAF6F3;--soft-navy:#EDF2F6;--soft-gold:#FDF5E8;--sand:#F7F3EA;--mist:#E3F3EF;--sky:#E8EFF5;--butter:#FCF1DE;--lilac:#E6F0F8;--gold-d:#9A6A1A;
+  --t-teal:#3FAE9B;--t-navy:#17405F;--t-gold:#E5A33D;--t-icon:#FFFFFF;
+  --shadow:0 1px 2px rgba(14,42,64,.04),0 12px 32px -16px rgba(14,42,64,.18);--shadow-lg:0 24px 60px -24px rgba(14,42,64,.3);
+  --r:20px;--fh:'Alexandria','Montserrat',sans-serif;--fb:'IBM Plex Sans Arabic','Montserrat',sans-serif;--nav:72px;
+}
+[data-theme="dark"]{
+  --bg:#0B1722;--bg2:#0F1F2D;--surface:#122636;--surface2:#16304A;--text:#E6EEF3;--muted:#A3B5C2;--line:#21394E;
+  --brand:#EAF1F6;--accent:#7FD3C3;--soft-teal:#123A39;--soft-navy:#16304A;--soft-gold:#3A2E1A;--sand:#0F1F2D;--mist:#10302F;--sky:#14293D;--butter:#2E2617;--lilac:#16304A;--gold-d:#F0C27A;--t-navy:#4A86B8;
+  --shadow:0 12px 32px -16px rgba(0,0,0,.6);--shadow-lg:0 24px 60px -24px rgba(0,0,0,.7);
+}
+html[lang="en"]{--fh:'Montserrat',sans-serif;--fb:'Montserrat',sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.75;font-size:16px;transition:background .35s,color .35s;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.3;margin:0;color:var(--brand)}
+p{margin:0}a{color:inherit}img,svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+section[id]{scroll-margin-top:calc(var(--nav) + 12px)}
+
+/* ---------- nav ---------- */
+#progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--navy));transform-origin:0 50%;transform:scaleX(0);z-index:90}
+[dir=rtl] #progress{transform-origin:100% 50%}
+.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(14,42,64,.3)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:var(--nav)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover svg{transform:rotate(90deg)}
+.brand b{font-family:'Alexandria',sans-serif;font-weight:800;font-size:23px;color:var(--brand);line-height:1}
+html[lang=en] .brand b{font-family:'Montserrat';letter-spacing:.06em;font-size:20px}
+.brand small{display:block;font-family:'Montserrat';font-size:9.5px;letter-spacing:.26em;font-weight:600;color:var(--muted);margin-top:4px}
+.links{display:flex;gap:2px;margin-inline-start:auto;list-style:none;padding:0;margin-block:0}
+.links a{position:relative;display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);transition:color .2s}
+.links a::after{content:"";position:absolute;inset-inline:12px;bottom:4px;height:2px;border-radius:2px;background:var(--teal);transform:scaleX(0);transition:transform .3s}
+.links a:hover,.links a.on{color:var(--brand)}.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.nav-end{display:flex;align-items:center;gap:8px;margin-inline-start:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-weight:700;font-size:14px;font-family:'Montserrat';transition:border-color .2s,transform .2s}
+.icon-btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.icon-btn svg{width:19px;height:19px}
+.burger{display:none}
+.portal-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--brand);background:var(--surface);transition:border-color .2s}
+.portal-link:hover{border-color:var(--teal)}
+.portal-link svg{width:18px;height:18px;color:var(--accent)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;font-family:var(--fh);font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,background .2s,color .2s;position:relative;overflow:hidden;white-space:nowrap;isolation:isolate}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .3s}
+.btn:hover svg.arr{transform:translateX(-4px)}[dir=ltr] .btn svg.arr{transform:scaleX(-1)}[dir=ltr] .btn:hover svg.arr{transform:scaleX(-1) translateX(-4px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 10px 24px -12px rgba(23,64,95,.7)}
+.btn-primary:hover{background:var(--navy2)}
+[data-theme=dark] .btn-primary{background:var(--teal);color:#0B1722}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:var(--surface);color:var(--brand);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--teal);color:var(--accent)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:14px;border-radius:12px}
+.btn-block{width:100%}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .6s ease-out;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.linkbtn{background:none;border:0;cursor:pointer;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;font-family:var(--fh);font-size:14px;text-decoration:none}
+.linkbtn svg{width:17px;height:17px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 clamp(50px,7vw,90px);background:linear-gradient(180deg,var(--bg) 0%,var(--sand) 100%)}
+.hero::before{display:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 16px;border-radius:999px;background:var(--soft-teal);color:var(--accent);font-size:14px;font-weight:600}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,174,155,.55)}70%{box-shadow:0 0 0 10px rgba(63,174,155,0)}100%{box-shadow:0 0 0 0 rgba(63,174,155,0)}}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:800;margin:22px 0 18px;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.hero h1.in .w{opacity:1;transform:none}
+.hero h1 .hl{color:var(--teal);position:relative}
+.hero h1 .hl::after{content:"";position:absolute;inset-inline:0;bottom:.05em;height:.18em;background:var(--soft-gold);z-index:-1;border-radius:4px;transform:scaleX(0);transform-origin:right;transition:transform .8s .9s}
+[dir=ltr] .hero h1 .hl::after{transform-origin:left}
+.hero h1.in .hl::after{transform:scaleX(1)}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:540px;margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;font-size:13.5px}
+.trust>span{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:600}
+.trust svg{width:16px;height:16px}
+.trust .t1{background:var(--mist);color:var(--accent)}.trust .t2{background:var(--sky);color:var(--brand)}.trust .t3{background:var(--butter);color:var(--gold-d)}
+.hero-art{position:relative;width:100%;max-width:440px;aspect-ratio:1;justify-self:center}
+.hero-art svg.sym{width:100%;height:100%;overflow:visible;position:relative}
+.hero-art .tile{transform-box:fill-box;transform-origin:center;opacity:0;animation:tileIn .9s cubic-bezier(.2,1.2,.4,1) forwards,bob 6s ease-in-out infinite}
+.hero-art .tile:nth-of-type(1){--fx:0;--fy:-60px;animation-delay:.2s,1.2s}
+.hero-art .tile:nth-of-type(2){--fx:-60px;--fy:0;animation-delay:.35s,2s}
+.hero-art .tile:nth-of-type(3){--fx:60px;--fy:0;animation-delay:.5s,2.8s}
+.hero-art .tile:nth-of-type(4){--fx:0;--fy:60px;animation-delay:.65s,3.6s}
+@keyframes tileIn{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(-20deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -6px}}
+.hero-art .blob{position:absolute;inset:9%;border-radius:50%;background:var(--mist);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+.hero-art .ring{position:absolute;inset:4%;border-radius:50%;border:1.5px dashed var(--line);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;opacity:0;animation:pop .7s 1.3s cubic-bezier(.3,1.5,.5,1) forwards,bob 7s 2s ease-in-out infinite}
+.float-card b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#fff;font-size:14px;flex:none}
+.float-card.c1{top:6%;inset-inline-start:-6%}.float-card.c2{bottom:8%;inset-inline-end:-4%;animation-delay:1.6s,3s}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(64px,9vw,110px) 0}
+.alt{background:var(--bg2)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:13.5px;color:var(--accent)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--teal);transform:rotate(45deg)}
+.head{max-width:680px;margin-bottom:clamp(30px,4vw,48px)}
+.head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;margin:12px 0 10px}
+.head p{color:var(--muted);font-size:1.05rem}
+.center{text-align:center;margin-inline:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+
+/* programs */
+.tabs{display:flex;gap:6px;margin-bottom:26px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-family:var(--fh);font-size:14.5px;color:var(--muted);transition:all .25s}
+.tabs button:hover{color:var(--brand);border-color:var(--teal)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+[data-theme=dark] .tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#0B1722}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prog{padding:28px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.prog::before{content:"";position:absolute;top:0;inset-inline:0;height:6px;background:var(--c)}
+.prog:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+
+.prog .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--ct);color:var(--cd);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.prog:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.prog .ic svg{width:26px;height:26px}
+.prog h3{font-size:1.12rem}
+.prog p{color:var(--muted);font-size:14.5px;flex-grow:1;line-height:1.7}
+.prog .acts{display:flex;gap:4px;align-items:center;margin-top:4px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.prog .acts .sp{flex:1}
+
+/* journey */
+.journey{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.journey .line{position:absolute;top:28px;inset-inline:10%;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.journey .line i{display:block;height:100%;width:100%;background:linear-gradient(270deg,#3FAE9B,#23607F 50%,#17405F 75%,#E5A33D);transform:scaleX(var(--p,0));transform-origin:right;transition:transform .2s}
+[dir=ltr] .journey .line i{transform-origin:left;background:linear-gradient(90deg,#3FAE9B,#23607F 50%,#17405F 75%,#E5A33D)}
+.step{position:relative;text-align:center}
+.step .n{width:60px;height:60px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);font-family:'Montserrat';font-weight:800;font-size:19px;color:var(--muted);transition:all .5s cubic-bezier(.3,1.5,.5,1);position:relative;z-index:1}
+.step .n{border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.step.lit .n{background:var(--sc);color:#fff;box-shadow:0 10px 20px -10px var(--sc);transform:rotate(-6deg) scale(1.05)}
+.step h4{font-size:1rem;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.val{padding:28px;border-color:transparent;transition:transform .35s,box-shadow .35s}
+.val:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.val .d{width:44px;height:44px;border-radius:12px;transform:rotate(45deg);margin:4px 4px 22px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.val:hover .d{transform:rotate(225deg)}
+.val h3{font-size:1.35rem;margin-bottom:8px}
+.val p{color:var(--muted);font-size:15px}
+.val ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.val li{display:flex;gap:8px;align-items:flex-start}
+.val li svg{width:18px;height:18px;color:var(--teal);flex:none;margin-top:5px}
+
+/* faq */
+.faq{max-width:800px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px;background:var(--surface);transition:border-color .3s,box-shadow .3s}
+details[open]{border-color:color-mix(in srgb,var(--teal) 40%,var(--line));box-shadow:var(--shadow)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-family:var(--fh);font-weight:700;font-size:1rem;color:var(--brand)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:22px;height:22px;flex:none;background:var(--soft-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23267A6C' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;border-radius:7px;transition:transform .35s}
+details[open] summary::after{transform:rotate(135deg)}
+details .a{color:var(--muted);padding-bottom:18px;font-size:15px}
+
+/* cta band */
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:clamp(30px,5vw,56px);background:#17405F;color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.cta h2{color:#fff;font-size:clamp(1.5rem,3vw,2.2rem)}
+.cta p{color:#CFDDE7;margin-top:10px}
+.cta .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cta .dg{position:absolute;width:170px;height:170px;border-radius:24%;background:var(--teal);opacity:.28;transform:rotate(45deg);inset-inline-start:-50px;bottom:-90px;animation:dgf 9s ease-in-out infinite}
+.cta .dg2{width:70px;height:70px;background:var(--gold);opacity:.9;inset-inline-start:auto;inset-inline-end:34%;bottom:auto;top:-36px;animation-delay:-3s}
+@keyframes dgf{50%{transform:rotate(45deg) translateY(-10px)}}
+.cta>div{position:relative}
+.cta .deco{position:absolute;inset-inline-start:-50px;bottom:-70px;width:220px;opacity:.08;animation:spin 80s linear infinite;--t-navy:#fff;--t-teal:#fff;--t-gold:#fff;--t-icon:transparent}
+.cta .ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+
+/* contact strip */
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ci{padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none;transition:transform .3s,border-color .3s}
+.ci:hover{transform:translateY(-3px);border-color:var(--teal)}
+.ci .i{width:44px;height:44px;border-radius:12px;background:var(--soft-teal);display:grid;place-items:center;color:var(--accent);flex:none}
+.ci .i svg{width:21px;height:21px}
+.ci small{display:block;color:var(--muted);font-size:12.5px}.ci b{font-family:var(--fh);font-size:14.5px;word-break:break-word}
+
+/* forms */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:14px}.req{color:#C0392B}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 18%,transparent)}
+.f .err{display:none;font-size:12.5px;color:#C0392B}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:#C0392B;animation:shake .35s}
+.f.bad .err{display:block}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);font-weight:500!important}
+.check input{width:20px;height:20px;min-height:0;margin-top:4px;flex:none;accent-color:var(--teal)}
+.formcard{padding:clamp(20px,4vw,36px)}
+.note{font-size:13.5px;color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--muted);transition:border-color .2s,background .2s;display:block;font-size:14px}
+.drop:hover{border-color:var(--teal);background:var(--soft-teal)}
+.drop input{display:none}.drop b{color:var(--accent)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;align-items:flex-start;background:var(--surface);transition:border-color .2s,background .2s}
+.opt input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--teal);flex:none}
+.opt:has(input:checked){border-color:var(--teal);background:var(--soft-teal)}
+.opt b{display:block;font-family:var(--fh);font-size:14.5px}.opt span span{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* ---------- inner pages ---------- */
+.page{display:none}.page.active{display:block;animation:pageIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}}
+.phead{padding:clamp(34px,6vw,64px) 0 clamp(26px,4vw,40px);background:var(--sand);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50px;transform:rotate(45deg);background:var(--soft-teal);opacity:.8}
+.phead .wrap{position:relative;z-index:1}
+.crumb{font-size:13.5px;color:var(--muted)}.crumb a{color:var(--accent);text-decoration:none}
+.phead h1{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;margin:10px 0 8px}
+.phead p{color:var(--muted);max-width:620px}
+.pbody{padding:clamp(26px,4vw,44px) 0 90px}
+.wizard{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.wside{padding:22px;position:sticky;top:calc(var(--nav) + 16px)}
+.wside ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wside li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;color:var(--muted);font-weight:600;font-size:14.5px;transition:background .3s,color .3s}
+.wside li i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--surface2);font-style:normal;font-family:'Montserrat';font-weight:800;font-size:13px;flex:none;transition:all .3s}
+.wside li.cur{background:var(--soft-teal);color:var(--brand)}.wside li.cur i{background:var(--navy);color:#fff}
+.wside li.done i{background:var(--teal);color:#fff}
+.bar{height:6px;border-radius:6px;background:var(--surface2);overflow:hidden;margin:18px 0 6px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));width:25%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.wstep{display:none}.wstep.on{display:block;animation:pageIn .4s}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.summary{background:var(--bg2);border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:14.5px}
+.summary dt{color:var(--muted);font-size:12.5px}.summary dd{margin:0 0 8px;font-weight:600}
+.success{text-align:center;padding:clamp(30px,5vw,50px) 20px}
+.success .ok{width:78px;height:78px;margin:0 auto 22px;border-radius:22px;background:var(--teal);display:grid;place-items:center;animation:okIn .7s cubic-bezier(.3,1.6,.5,1)}
+.success .ok svg{width:38px;height:38px;color:#fff;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .4s forwards}
+@keyframes okIn{from{transform:scale(0) rotate(-90deg)}}@keyframes draw{to{stroke-dashoffset:0}}
+.success h2{font-size:1.75rem;margin-bottom:8px}.success p{color:var(--muted)}
+.ref{display:inline-block;font-family:'Montserrat';font-weight:800;letter-spacing:.12em;background:var(--bg2);padding:8px 16px;border-radius:10px;margin:14px 0 20px;direction:ltr;color:var(--brand)}
+.row-c{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days button,.slots button{min-height:62px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1.3;transition:all .2s}
+.days button:hover:not(:disabled),.slots button:hover:not(:disabled){border-color:var(--teal)}
+.days small{font-size:11px;font-weight:600;color:var(--muted)}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.days button[aria-pressed=true] small{color:#C9D8E3}
+.days button:disabled,.slots button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.slots button{min-height:46px;font-family:'Montserrat'}
+h2.sub{font-size:1.15rem;margin:26px 0 12px}
+
+/* ---------- careers ---------- */
+.c-hero{padding:clamp(40px,7vw,80px) 0;position:relative;overflow:hidden}
+.c-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.c-hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;margin:16px 0 14px}
+.c-hero p.lead{color:var(--muted);font-size:1.08rem;max-width:540px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:150px 150px;gap:12px}
+.mosaic div{border-radius:20px;background:var(--bg2);border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:10px}
+.mosaic div:first-child{grid-row:span 2;background:var(--soft-teal);border-color:transparent}
+.stats-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stats-row span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg2);font-size:13.5px;font-weight:600}
+.stats-row svg{width:16px;height:16px;color:var(--teal)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.perk{padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .3s,box-shadow .3s}
+.perk:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.perk .i{width:44px;height:44px;border-radius:12px;background:var(--soft-teal);color:var(--accent);display:grid;place-items:center}
+.perk .i svg{width:22px;height:22px}
+.perk b{font-family:var(--fh);color:var(--brand)}.perk span{font-size:14px;color:var(--muted);line-height:1.6}
+.jobbar{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:18px}
+.search{position:relative}.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search input{padding-inline-start:42px}
+.jobs{display:flex;flex-direction:column;gap:12px}
+.job{padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;text-align:start;width:100%;background:var(--surface)}
+.job:hover{transform:translateX(-4px);box-shadow:var(--shadow);border-color:var(--teal)}
+[dir=ltr] .job:hover{transform:translateX(4px)}
+.job .ji{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft-navy);color:var(--brand)}
+.job .ji svg{width:24px;height:24px}
+.job h3{font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:4px}
+.meta span{display:inline-flex;gap:6px;align-items:center}.meta svg{width:15px;height:15px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft-teal);color:var(--accent)}
+.badge.new{background:var(--soft-gold);color:#9A6A1A}
+[data-theme=dark] .badge.new{color:#F0C27A}
+.jgo{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px;font-family:var(--fh)}
+.jgo svg{width:18px;height:18px}
+.hsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:hs}
+.hs{padding:22px;position:relative}
+.hs::before{counter-increment:hs;content:counter(hs);font-family:'Montserrat';font-weight:800;font-size:44px;line-height:1;color:var(--soft-teal);position:absolute;inset-inline-end:18px;top:14px}
+[data-theme=dark] .hs::before{color:#1C4A4A}
+.hs b{display:block;font-family:var(--fh);font-size:1.02rem;color:var(--brand);margin:30px 0 6px}
+.hs span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.hs small{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--accent);font-weight:700}
+.drawer{position:fixed;inset:0;z-index:95;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(8,20,30,.5);animation:fadeIn .3s}
+.drawer .panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(560px,100%);background:var(--surface);overflow:auto;padding:28px;animation:slideIn .4s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+@keyframes slideIn{from{transform:translateX(-100%)}}[dir=ltr] .drawer .panel{animation-name:slideInL}@keyframes slideInL{from{transform:translateX(100%)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes sheetUp{from{transform:translateY(60%)}}
+.drawer h2{font-size:1.5rem;margin:12px 0 8px}
+.drawer h4{font-size:1rem;margin:22px 0 10px}
+.drawer ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.drawer .foot{position:sticky;bottom:-28px;background:var(--surface);padding:16px 0 4px;margin-top:20px;border-top:1px solid var(--line);display:flex;gap:10px}
+.xbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;display:grid;place-items:center}
+
+/* ---------- portal ---------- */
+.portal-login{min-height:calc(100vh - var(--nav));display:grid;grid-template-columns:1fr 1fr}
+.pl-side{background:linear-gradient(160deg,var(--navy),#1E5A83);color:#fff;padding:clamp(30px,6vw,70px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.pl-side h1{color:#fff;font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin:14px 0 12px}
+.pl-side p{color:#CFDDE7;max-width:420px}
+.pl-side ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:12px}
+.pl-side li{display:flex;gap:12px;align-items:center;font-weight:500}
+.pl-side li i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.pl-side li svg{width:18px;height:18px}
+.pl-side .deco{position:absolute;width:300px;inset-inline-end:-90px;bottom:-90px;opacity:.1;animation:spin 90s linear infinite;--t-navy:#fff;--t-teal:#fff;--t-gold:#fff;--t-icon:transparent}
+.pl-form{display:grid;place-items:center;padding:clamp(24px,5vw,60px)}
+.pl-form .box{width:min(420px,100%)}
+.pl-form h2{font-size:1.6rem;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:12px;padding:4px;margin:20px 0 16px}
+.seg button{min-height:42px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr;margin:18px 0}
+.otp input{width:58px;height:62px;text-align:center;font-size:24px;font-weight:800;font-family:'Montserrat';padding:0}
+.demo{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--soft-teal);font-size:13.5px;color:var(--accent)}
+.demo b{direction:ltr;display:inline-block}
+.pshell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - var(--nav))}
+.pside{background:var(--sand);border-inline-end:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:var(--nav);height:calc(100vh - var(--nav));overflow:auto}
+.kid-switch{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.kid{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;border:1.5px solid transparent;background:transparent;cursor:pointer;text-align:start;width:100%;transition:all .25s}
+.kid[aria-pressed=true]{background:var(--surface);border-color:var(--teal);box-shadow:var(--shadow)}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-family:var(--fh);flex:none}
+.kid b{display:block;font-size:14.5px;font-family:var(--fh)}.kid small{color:var(--muted);font-size:12px}
+.pnav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pnav button{width:100%;display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;border:0;background:transparent;cursor:pointer;font-weight:600;color:var(--muted);font-size:14.5px;text-align:start;transition:all .2s;position:relative}
+.pnav button:hover{background:var(--surface);color:var(--brand)}
+.pnav button[aria-current=true]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+.pnav button[aria-current=true]::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--teal)}
+.pnav svg{width:20px;height:20px;flex:none}
+.pnav .cnt{margin-inline-start:auto;background:var(--teal);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;font-family:'Montserrat'}
+.pmain{padding:clamp(18px,3vw,34px);min-width:0}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.ptop h1{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800}
+.ptop p{color:var(--muted);font-size:14.5px}
+.pview{display:none}.pview.on{display:block;animation:pageIn .4s}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:18px;border-color:transparent;cursor:pointer;transition:transform .25s}.kpi:hover{transform:translateY(-3px)}
+#kpis .kpi:nth-child(1){background:var(--mist)}#kpis .kpi:nth-child(2){background:var(--sky)}#kpis .kpi:nth-child(3){background:var(--butter)}#kpis .kpi:nth-child(4){background:#17405F}#kpis .kpi:nth-child(4) *{color:#fff!important}#kpis .kpi:nth-child(4) small{color:#C9D8E3!important}
+#feeK .kpi:nth-child(1){background:var(--butter)}#feeK .kpi:nth-child(2){background:#FDECEA}[data-theme=dark] #feeK .kpi:nth-child(2){background:#3A1F1C}#feeK .kpi:nth-child(3){background:var(--mist)}
+.kpi small{color:var(--muted);font-size:13px;display:block}
+.kpi b{font-family:'Montserrat';font-size:1.7rem;font-weight:800;color:var(--brand);display:block;margin-top:4px}
+.kpi .tr{font-size:12.5px;color:var(--accent);font-weight:600}
+.pgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.pcard{padding:20px}
+.pcard h3{font-size:1.05rem;gap:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.goal{margin-bottom:16px}
+.goal .t{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600;margin-bottom:6px}
+.goal .t span{color:var(--muted);font-family:'Montserrat';font-size:13px}
+.goal .pb{height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}
+.goal .pb i{display:block;height:100%;border-radius:8px;background:var(--c,var(--teal));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.goal small{color:var(--muted);font-size:12.5px}
+.sess{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--bg2);margin-bottom:8px}
+.sess .tm{font-family:'Montserrat';font-weight:800;font-size:13px;color:var(--brand);min-width:58px;text-align:center;direction:ltr}
+.sess .bar2{width:4px;align-self:stretch;border-radius:4px;background:var(--c)}
+.sess b{display:block;font-size:14.5px}.sess small{color:var(--muted);font-size:12.5px}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.week .day h4{font-size:13.5px;text-align:center;padding:8px;border-radius:10px;background:var(--bg2);margin-bottom:8px}
+.week .day .sess{flex-direction:column;align-items:flex-start;gap:4px;border-inline-start:3px solid var(--c);background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--c)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.cal .h{color:var(--muted);font-weight:600;font-size:12px;padding:4px 0}
+.cal .c{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-family:'Montserrat';font-weight:700;background:var(--bg2);position:relative}
+.cal .c.p{background:var(--soft-teal);color:var(--accent)}.cal .c.a{background:#FDECEA;color:#B23B2E}.cal .c.l{background:var(--soft-gold);color:#9A6A1A}.cal .c.o{background:transparent;color:var(--line)}
+[data-theme=dark] .cal .c.a{background:#3A1F1C;color:#F2A49A}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+.tb th{text-align:start;font-weight:600;color:var(--muted);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tb td{padding:14px 12px;border-bottom:1px solid var(--line)}
+.tb tr:last-child td{border-bottom:0}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.st.paid{background:var(--soft-teal);color:var(--accent)}.st.due{background:var(--soft-gold);color:#9A6A1A}.st.over{background:#FDECEA;color:#B23B2E}
+[data-theme=dark] .st.due{color:#F0C27A}[data-theme=dark] .st.over{background:#3A1F1C;color:#F2A49A}
+.tbwrap{overflow-x:auto}
+.scard{background:linear-gradient(135deg,var(--navy),#1E5A83);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden;min-height:200px}
+.scard .deco{position:absolute;width:180px;inset-inline-end:-50px;top:-50px;opacity:.12;--t-navy:#fff;--t-teal:#fff;--t-gold:#fff;--t-icon:transparent}
+.scard .top{display:flex;gap:14px;align-items:center}
+.scard .av{width:58px;height:58px;border-radius:16px;font-size:22px;border:2px solid rgba(255,255,255,.4)}
+.scard h3{color:#fff;font-size:1.2rem}.scard small{color:#C9D8E3}
+.scard dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:18px 0 0;font-size:13.5px}
+.scard dt{color:#A9C1D1;font-size:12px}.scard dd{margin:0;font-weight:600}
+.msgs{display:grid;grid-template-columns:280px 1fr;min-height:480px;overflow:hidden;padding:0}
+.threads{border-inline-end:1px solid var(--line);overflow:auto}
+.thread{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-inline:0;border-top:0;text-align:start}
+.thread[aria-pressed=true]{background:var(--soft-teal)}
+.thread b{display:block;font-size:14px}.thread small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.chat{display:flex;flex-direction:column;min-width:0}
+.chat .hd{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-family:var(--fh);display:flex;gap:10px;align-items:center}
+.chat .bd{flex:1;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg2);max-height:420px}
+.bub{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.6;animation:pop .35s}
+.bub.them{background:var(--surface);border:1px solid var(--line);border-start-start-radius:4px}
+.bub.me{background:var(--navy);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.bub time{display:block;font-size:11px;opacity:.6;margin-top:4px;font-family:'Montserrat'}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat form button{flex:none}
+.rep{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .2s}
+.rep:hover{border-color:var(--teal)}
+.rep .i{width:44px;height:44px;border-radius:12px;background:var(--soft-navy);color:var(--brand);display:grid;place-items:center;flex:none}
+.rep .i svg{width:22px;height:22px}
+.rep div{flex:1;min-width:0}.rep b{display:block;font-size:14.5px}.rep small{color:var(--muted);font-size:12.5px}
+.npanel{position:absolute;top:50px;inset-inline-end:0;width:min(340px,calc(100vw - 32px));z-index:30;padding:6px;display:none;box-shadow:var(--shadow-lg)}
+.npanel.open{display:block;animation:pop .25s}
+.nph{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.ni{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;cursor:pointer;width:100%;border:0;background:none;text-align:start}
+.ni:hover{background:var(--bg2)}.ni.unread{background:var(--mist)}
+.ni .i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}.ni .i svg{width:17px;height:17px}
+.ni b{display:block;font-size:13.5px}.ni small{color:var(--muted);font-size:12px}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tog b{display:block;font-size:14.5px}.tog small{color:var(--muted);font-size:12.5px}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog i{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .25s}
+.tog i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked+i{background:var(--teal)}.tog input:checked+i::after{transform:translateX(-18px)}[dir=ltr] .tog input:checked+i::after{transform:translateX(18px)}
+.tog input:focus-visible+i{outline:3px solid var(--teal);outline-offset:2px}
+.paper{padding:clamp(18px,4vw,34px);overflow:auto;background:var(--surface)}
+.paper .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--teal);padding-bottom:14px;margin-bottom:18px}
+.paper .ph svg{width:44px;height:44px}.paper .ph b{font-family:var(--fh);font-size:20px;color:var(--brand)}
+.paper dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:13.5px;margin:0 0 18px;background:var(--sand);padding:14px;border-radius:12px}
+.paper dt{color:var(--muted);font-size:12px}.paper dd{margin:0;font-weight:600}
+.paper h4{margin:16px 0 8px;font-size:1rem}
+.paper p{color:var(--muted);font-size:14.5px}
+.tb.small td,.tb.small th{padding:9px 10px}
+.pick{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg2);margin-bottom:8px;font-size:14px}
+.sess.click,.kpi{cursor:pointer}.sess.click:hover{outline:1.5px solid var(--teal)}
+.cal .c.p,.cal .c.l,.cal .c.a{cursor:pointer}
+@media print{body>*:not(#docModal){display:none!important}#docModal{position:static;display:block!important;background:none;padding:0}#docModal .card{box-shadow:none;max-height:none;width:100%}#docModal .mhd{display:none}}
+.pay-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.pm{min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:800;font-family:'Montserrat';font-size:13px;display:grid;place-items:center;transition:all .2s}
+.pm[aria-pressed=true]{border-color:var(--teal);background:var(--soft-teal);color:var(--accent)}
+.ptabs{display:none}
+.notif{position:relative}.notif .dot{position:absolute;top:8px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;background:#E25C4B;border:2px solid var(--surface)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 24px;background:var(--bg)}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-size:.95rem;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none}footer a:hover{color:var(--accent)}
+footer .tag{color:var(--accent);margin-top:14px;font-family:'Alexandria';font-weight:600}
+footer .bottom{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+
+/* ---------- floating ---------- */
+.fapply{position:fixed;z-index:70;bottom:max(20px,env(safe-area-inset-bottom));inset-inline-start:20px;display:inline-flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--fh);font-weight:700;text-decoration:none;box-shadow:0 16px 34px -12px rgba(23,64,95,.65);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s;animation:fabIn .7s 1s cubic-bezier(.3,1.5,.5,1) both}
+[dir=rtl] .fapply{padding:14px 18px 14px 22px}
+[data-theme=dark] .fapply{background:var(--teal);color:#0B1722}
+.fapply:hover{transform:translateY(-3px) scale(1.03)}
+.fapply .pi{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative}
+.fapply .pi::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulse 2.2s infinite}
+.fapply .pi svg{width:16px;height:16px}
+.fapply.hide{opacity:0;transform:translateY(30px);pointer-events:none}
+@keyframes fabIn{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.fab{position:fixed;z-index:70;bottom:max(20px,env(safe-area-inset-bottom));inset-inline-end:20px;width:58px;height:58px;border-radius:18px;border:0;background:var(--surface);color:var(--accent);cursor:pointer;box-shadow:var(--shadow-lg);display:grid;place-items:center;border:1px solid var(--line);transition:transform .3s;animation:fabIn .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:26px;height:26px}
+.bot{position:fixed;z-index:75;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 70px);inset-inline-end:20px;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.96);transform-origin:bottom;opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+.bot.open{transform:none;opacity:1;pointer-events:auto}
+.bot header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.bot header svg.s{width:34px;height:34px;--t-navy:#fff;--t-icon:#17405F}
+.bot header b{display:block;font-family:var(--fh);font-size:15px}.bot header small{color:#BFD2DE;font-size:12px}
+.bot header button{margin-inline-start:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:20px}
+.bot .body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.65;white-space:pre-line;animation:pop .3s}
+.msg.b{background:var(--surface);border:1px solid var(--line);border-start-start-radius:4px}
+.msg.u{background:var(--navy);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .acts button{border:0;background:var(--soft-teal);color:var(--accent);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px;min-height:34px}
+.typing{display:flex;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;width:fit-content}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-3px)}}
+.bot .qchips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface);scrollbar-width:none}
+.bot .qchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;min-height:34px;font-weight:600}
+.bot form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+.bot form input{min-height:44px;font-size:15px}
+.bot form button{flex:none;width:44px;border-radius:12px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none;font-size:14.5px;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:96;background:rgba(8,20,30,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex;animation:fadeIn .25s}
+.modal .card.wide{width:min(780px,100%);padding:0;display:flex;flex-direction:column}
+.aphead{padding:22px clamp(18px,4vw,30px) 16px;border-bottom:1px solid var(--line);background:var(--sand);position:sticky;top:0;z-index:2}
+.apbody{padding:clamp(18px,4vw,30px);overflow:auto}
+.wtop{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wtop li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.wtop li i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-family:Montserrat;font-weight:800;font-size:12.5px;background:var(--surface);border:1.5px solid var(--line);flex:none;transition:all .3s}
+.wtop li.cur{color:var(--brand)}.wtop li.cur i{background:var(--navy);color:#fff;border-color:var(--navy)}.wtop li.done i{background:var(--teal);color:#fff;border-color:var(--teal)}
+[data-theme=dark] .wtop li.cur i{background:var(--teal);border-color:var(--teal)}
+.modal .card{width:min(540px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(20px,4vw,30px);animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.mhd h3{font-size:1.3rem}
+body.switching main{opacity:.15;transition:opacity .2s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+ .links{display:none;position:absolute;top:var(--nav);inset-inline:0;flex-direction:column;background:var(--bg);padding:10px clamp(16px,4vw,28px) 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);gap:2px}
+ .links.open{display:flex;animation:pageIn .3s}.links a::after{display:none}.links a{padding:12px}
+ .burger{display:grid}.portal-link span{display:none}.portal-link{padding:0;width:42px;height:42px;justify-content:center}
+ .perks{grid-template-columns:repeat(2,minmax(0,1fr))}.hsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ .hero .wrap,.c-hero .wrap,.cta,.wizard,.portal-login,.pgrid{grid-template-columns:1fr}
+ .hero{text-align:center}.hero .lead{margin-inline:auto}.ctas,.trust{justify-content:center}
+ .hero-art{max-width:300px;order:-1}.float-card{display:none}
+ .grid3,.why{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journey{grid-template-columns:1fr;gap:0}.journey .line{display:none}
+ .step{display:grid;grid-template-columns:60px 1fr;gap:16px;text-align:start;padding-bottom:22px;position:relative}
+ .step:not(:last-child)::after{content:"";position:absolute;top:64px;bottom:0;inset-inline-start:29px;width:2px;background:var(--line)}
+ .step .n{margin:0}
+ .cta .acts{justify-content:flex-start}.wside{position:static}
+ .wside ol{flex-direction:row;overflow-x:auto}.wside li span{display:none}.wside li.cur span{display:inline}
+ .pl-side{min-height:auto;padding-block:40px}.pl-side ul{display:none}
+ .pshell{grid-template-columns:1fr}
+ .pside{position:static;height:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}
+ .pside .pnav{display:none}
+ .kid-switch{flex-direction:row;overflow-x:auto;margin:0}.kid{flex:none;width:auto}
+ .ptabs{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:65;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none}
+ .ptabs button{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:6px 4px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;min-height:52px;border-radius:10px}
+ .ptabs button svg{width:22px;height:22px}
+ .ptabs button[aria-current=true]{color:var(--accent);background:var(--soft-teal)}
+ body.in-portal{padding-bottom:72px}
+ body.in-portal .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+ body.in-portal .bot{bottom:calc(150px + env(safe-area-inset-bottom))}
+ .pside{flex-direction:row;align-items:center;gap:10px}.pside>div:last-child{margin:0!important;padding:0!important;flex:none}.pside #logout{width:auto}
+ .ptabs button span{white-space:nowrap;font-size:10.5px}
+ .msgs{grid-template-columns:1fr}.threads{border-inline-end:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto}
+ .thread{flex:none;width:220px;border-bottom:0;border-inline-end:1px solid var(--line)}
+ .week{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+ :root{--nav:64px}
+ .modal.sheet{padding:0;align-items:flex-end}.modal.sheet .card.wide{max-height:96dvh;border-radius:24px 24px 0 0;animation:sheetUp .4s cubic-bezier(.2,.8,.2,1)}
+ .wtop li span{display:none}.wtop li.cur span{display:inline}.wtop{grid-template-columns:auto auto auto auto;justify-content:start;gap:10px}
+ .grid3,.why,.grid2,.opt-grid,.summary,.perks,.hsteps,.contact{grid-template-columns:1fr}
+ .days{grid-template-columns:repeat(4,minmax(0,1fr))}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .job{grid-template-columns:auto 1fr}.job .jgo{display:none}
+ .jobbar{grid-template-columns:1fr}
+ .brand small{display:none}.brand svg{width:36px;height:36px}.nav-end{gap:6px}.icon-btn{width:40px;height:40px}
+ .fapply{padding:12px 18px!important;font-size:14.5px}.fab{width:52px;height:52px}
+ .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:1.35rem}
+ .pay-methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scard dl{grid-template-columns:1fr 1fr}
+ .tb thead{display:none}.tb tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.tb tr:last-child{border-bottom:0}.tb td{padding:0;border:0!important}.tb td:nth-child(3){display:none}.tb td:nth-child(2){grid-column:1/-1;order:-1;font-weight:600}.tb td:nth-child(5){text-align:end}
+ .kpis#feeK{grid-template-columns:1fr!important}
+ footer .cols{grid-template-columns:1fr}
+ .mosaic{grid-template-rows:110px 110px}
+ .otp input{width:52px;height:56px}
+ .drawer .panel{padding:20px}
+}
+@media (max-width:380px){.ctas .btn{width:100%}.nav .portal-link{display:none}}
+@media (min-width:1600px){.wrap{max-width:1320px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r],.hero h1 .w,.hero-art .tile,.float-card{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<a href="#main" class="sr" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a href="#home" class="brand" aria-label="Aymalia">
+    <svg viewBox="-150 -150 300 300" aria-hidden="true"><path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g></svg>
+    <span><b data-en="AYMALIA">أيماليا</b><small>EDUCATION · REHAB</small></span>
+  </a>
+  <ul class="links" id="links">
+    <li><a href="#programs" data-en="Programs">البرامج</a></li>
+    <li><a href="#journey" data-en="How it works">كيف نبدأ</a></li>
+    <li><a href="#why" data-en="Why Aymalia">لماذا أيماليا</a></li>
+    <li><a href="#faq" data-en="FAQ">الأسئلة</a></li>
+    <li><a href="#careers" data-en="Careers">الوظائف</a></li>
+    <li><a href="#contact" data-en="Contact">تواصل</a></li>
+  </ul>
+  <div class="nav-end">
+    <a href="#portal" class="portal-link" aria-label="Parent portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Parent portal">بوابة أولياء الأمور</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Dark mode"></button>
+    <button class="icon-btn" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></nav>
+
+<main id="main">
+<!-- ===================== HOME ===================== -->
+<div class="page active" data-page="home">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i></i><span data-en="Applications are open">التقديم مفتوح الآن</span></span>
+      <h1 id="h1" data-split data-en="Every child learns <span class='hl'>their own way</span>">لكل طفل <span class='hl'>طريقته</span> في التعلّم</h1>
+      <p class="lead" data-en="Special education, therapy and rehabilitation under one roof, with an individual plan for every child.">تعليم خاص، وعلاج، وتأهيل تحت سقف واحد، مع خطة فردية لكل طفل.</p>
+      <div class="ctas">
+        <a href="#assessment" class="btn btn-primary"><span data-en="Book a free assessment">احجز تقييمًا مجانيًا</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <a href="#programs" class="btn btn-outline" data-en="Explore programs">استكشف البرامج</a>
+      </div>
+      <div class="trust"><span class="t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Individual plan">خطة فردية</span></span><span class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Specialist team">فريق مختص</span></span><span class="t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Progress reports">تقارير تقدّم دورية</span></span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div><div class="ring"></div>
+      <svg class="sym" viewBox="-165 -165 330 330"><g class="tile"><path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g></g><g class="tile"><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g></g><g class="tile"><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g></g><g class="tile"><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g></g></svg>
+      <div class="float-card c1"><b style="background:var(--teal)">✓</b><span data-en="Assessment booked">تم حجز التقييم</span></div>
+      <div class="float-card c2"><b style="background:var(--gold)">★</b><span data-en="New skill this week">مهارة جديدة هذا الأسبوع</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="programs" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="head" data-r>
+      <span class="eyebrow" data-en="Programs">البرامج</span>
+      <h2 data-en="Everything your child needs, connected">كل ما يحتاجه طفلك.. في مكان واحد</h2>
+      <p data-en="Teachers and therapists work toward the same goals in one plan.">المعلمون والمعالجون يعملون نحو الأهداف نفسها في خطة واحدة.</p>
+    </div>
+    <div class="tabs" role="tablist" id="progTabs"></div>
+    <div class="grid3" id="progGrid"></div>
+  </div>
+</section>
+
+<section class="block" id="journey">
+  <div class="wrap">
+    <div class="head center" data-r>
+      <span class="eyebrow" data-en="How it works">كيف نبدأ</span>
+      <h2 data-en="Five simple steps">خمس خطوات بسيطة</h2>
+    </div>
+    <div class="journey" id="jr">
+      <div class="line"><i id="jline"></i></div>
+      <div class="step" style="--sc:#3FAE9B"><div class="n">1</div><div><h4 data-en="Apply">التقديم</h4><p data-en="A short online form.">نموذج قصير عبر الموقع.</p></div></div>
+      <div class="step" style="--sc:#2F8F80"><div class="n">2</div><div><h4 data-en="Free assessment">تقييم مجاني</h4><p data-en="Meet a specialist.">لقاء مع مختص.</p></div></div>
+      <div class="step" style="--sc:#23607F"><div class="n">3</div><div><h4 data-en="Individual plan">الخطة الفردية</h4><p data-en="Clear goals, agreed with you.">أهداف واضحة نتفق عليها معك.</p></div></div>
+      <div class="step" style="--sc:#17405F"><div class="n">4</div><div><h4 data-en="Program starts">بدء البرنامج</h4><p data-en="With a familiar team.">مع فريق ثابت.</p></div></div>
+      <div class="step" style="--sc:#E5A33D"><div class="n">5</div><div><h4 data-en="Follow progress">متابعة التقدّم</h4><p data-en="Reports in the parent portal.">تقارير عبر بوابة أولياء الأمور.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why" style="background:var(--mist)">
+  <div class="wrap">
+    <div class="head" data-r>
+      <span class="eyebrow" data-en="Why Aymalia">لماذا أيماليا</span>
+      <h2 data-en="Diversity · Inclusion · Excellence">تنوع · شمول · تميز</h2>
+    </div>
+    <div class="why">
+      <div class="card val" data-r><div class="d" style="background:var(--teal)"></div><h3 data-en="Diversity">تنوع</h3><p data-en="We build on each child's strengths.">نبني على نقاط قوة كل طفل.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="One team, one plan">فريق واحد وخطة واحدة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Plans that fit the child">خطط تناسب الطفل لا العكس</span></li></ul></div>
+      <div class="card val" data-r style="--d:.1s"><div class="d" style="background:var(--t-navy)"></div><h3 data-en="Inclusion">شمول</h3><p data-en="Spaces and teaching that welcome every child.">بيئة وتعليم يرحّبان بكل طفل.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Sensory-friendly rooms">غرف مهيأة حسيًا</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Families as partners">الأسرة شريك في الخطة</span></li></ul></div>
+      <div class="card val" data-r style="--d:.2s"><div class="d" style="background:var(--gold)"></div><h3 data-en="Excellence">تميز</h3><p data-en="High standards, measured by progress.">معايير عالية نقيسها بالتقدّم.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Measurable goals">أهداف قابلة للقياس</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Regular reports">تقارير دورية</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head center" data-r><span class="eyebrow" data-en="FAQ">الأسئلة الشائعة</span><h2 data-en="Questions parents ask">أسئلة الأسر</h2></div>
+    <div class="faq" data-r>
+      <details><summary data-en="Does my child need a diagnosis?">هل يحتاج طفلي إلى تشخيص مسبق؟</summary><p class="a" data-en="No. Our free assessment helps us understand your child's needs and suggest a plan.">لا. جلسة التقييم المجانية تساعدنا على فهم احتياجات طفلك واقتراح الخطة المناسبة.</p></details>
+      <details><summary data-en="How much are the fees?">كم الرسوم؟</summary><p class="a" data-en="Fees depend on the program and sessions in the plan. Admissions explains them after the assessment.">تعتمد على البرنامج وعدد الجلسات، ويوضحها فريق القبول بعد التقييم.</p></details>
+      <details><summary data-en="Can we join therapy sessions only?">هل يمكن الاشتراك في جلسات العلاج فقط؟</summary><p class="a" data-en="Yes, alongside your child's current school.">نعم، إلى جانب مدرسة طفلك الحالية.</p></details>
+      <details><summary data-en="How do I follow my child's progress?">كيف أتابع تقدّم طفلي؟</summary><p class="a" data-en="Through the parent portal: goals, sessions, attendance, reports and messages with the team.">عبر بوابة أولياء الأمور: الأهداف والجلسات والحضور والتقارير والرسائل مع الفريق.</p></details>
+    </div>
+    <p class="center" style="margin-top:20px;text-align:center"><button class="linkbtn" data-inquire="" style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span data-en="Still have a question? Ask us">لديك سؤال آخر؟ اسألنا</span></button></p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="cta" data-r>
+      <i class="dg" aria-hidden="true"></i><i class="dg dg2" aria-hidden="true"></i>
+      <div><h2 data-en="Ready to take the first step?">جاهز للخطوة الأولى؟</h2><p data-en="Apply in 5 minutes, or book a free assessment. Know a family who needs this? Share Aymalia.">قدّم في 5 دقائق، أو احجز تقييمًا مجانيًا. تعرف أسرة تحتاج هذا؟ شارك أيماليا.</p></div>
+      <div class="acts"><a href="#apply" class="btn btn-white" data-en="Apply now">قدّم الآن</a><button class="btn ghost" data-share="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-en="Share">مشاركة</span></button></div>
+    </div>
+    <div class="contact" style="margin-top:18px">
+      <a class="card ci" id="ciPhone" data-r><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small data-en="Call us">اتصل بنا</small><b class="cfg" data-k="phone"></b></span></a>
+      <a class="card ci" id="ciWa" target="_blank" rel="noopener" data-r style="--d:.06s"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg></span><span><small>WhatsApp</small><b class="cfg" data-k="whatsapp"></b></span></a>
+      <a class="card ci" id="ciMail" data-r style="--d:.12s"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small data-en="Email">البريد</small><b class="cfg" data-k="email"></b></span></a>
+      <button class="card ci" data-inquire="" data-r style="--d:.18s;cursor:pointer;text-align:start"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span><small data-en="Have a question?">لديك سؤال؟</small><b data-en="Send an inquiry">أرسل استفسارًا</b></span></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== ASSESSMENT ===================== -->
+<div class="page" data-page="assessment">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home" data-en="Home">الرئيسية</a> / <span data-en="Assessment">التقييم</span></div><h1 data-en="Book a free assessment">احجز تقييمًا مجانيًا</h1><p data-en="A relaxed first meeting with a specialist, about 45 minutes.">لقاء أول مريح مع مختص، نحو 45 دقيقة.</p></div></div>
+  <div class="pbody"><div class="wrap" style="max-width:900px">
+    <form class="card formcard" id="bookForm" novalidate>
+      <div id="bookBody">
+        <h2 class="sub" style="margin-top:0" data-en="1. Session type">1. نوع الجلسة</h2><div class="opt-grid" id="bookTypes"></div>
+        <h2 class="sub" data-en="2. Day">2. اليوم</h2><div class="days" id="days"></div>
+        <h2 class="sub" data-en="3. Time">3. الوقت</h2><div class="slots" id="slots"></div>
+        <p class="f"><span class="err" id="slotErr" data-en="Choose a day and time">اختر اليوم والوقت</span></p>
+        <h2 class="sub" data-en="4. Your details">4. بياناتك</h2>
+        <div class="grid2">
+          <div class="f"><label for="b1"><span data-en="Parent name">اسم ولي الأمر</span> <span class="req">*</span></label><input id="b1" required><span class="err" data-en="Required">مطلوب</span></div>
+          <div class="f"><label for="b2"><span data-en="Mobile">الجوال</span> <span class="req">*</span></label><input id="b2" type="tel" dir="ltr" inputmode="tel" required><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+          <div class="f"><label for="b3"><span data-en="Child's name">اسم الطفل</span> <span class="req">*</span></label><input id="b3" required><span class="err" data-en="Required">مطلوب</span></div>
+          <div class="f"><label for="b4" data-en="Child's age">عمر الطفل</label><input id="b4" type="number" min="0" max="30" dir="ltr" inputmode="numeric"></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:22px" data-en="Confirm booking">تأكيد الحجز</button>
+      </div>
+      <div class="success" id="bookOk" hidden><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2 data-en="You're booked!">تم الحجز!</h2><p id="bookTxt"></p><div class="ref" id="bookRef"></div><div class="row-c"><button type="button" class="btn btn-outline" id="calBtn" data-en="Add to calendar">أضف إلى التقويم</button><a href="#apply" class="btn btn-primary" data-en="Complete your application">أكمل طلب التقديم</a></div></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- ===================== CAREERS ===================== -->
+<div class="page" data-page="careers">
+  <section class="c-hero">
+    <div class="wrap">
+      <div data-r>
+        <div class="crumb"><a href="#home" data-en="Home">الرئيسية</a> / <span data-en="Careers">الوظائف</span></div>
+        <h1 data-en="Do the most meaningful work of your career">اعمل في مكان يصنع فرقًا حقيقيًا</h1>
+        <p class="lead" data-en="Join a multidisciplinary team of special educators, therapists and specialists who believe every child can grow. You'll never work on a case alone.">انضم إلى فريق متعدد التخصصات من معلمي التربية الخاصة والمعالجين والأخصائيين الذين يؤمنون بأن كل طفل قادر على النمو. لن تعمل على حالة بمفردك أبدًا.</p>
+        <div class="ctas" style="margin-top:26px"><a href="#roles" class="btn btn-primary" data-en="See open roles">الوظائف المتاحة</a><a href="#job-apply" class="btn btn-outline" data-en="Join our talent pool">انضم لقائمة المواهب</a></div>
+        <div class="stats-row"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Supervised practice">ممارسة بإشراف</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Paid training">تدريب مدفوع</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Clear career path">مسار وظيفي واضح</span></span></div>
+      </div>
+      <div class="mosaic" data-r style="--d:.15s"><div data-en="Team photo">صورة الفريق</div><div data-en="Therapy room">غرفة العلاج</div><div data-en="Training day">يوم تدريبي</div></div>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="wrap">
+      <div class="head" data-r><span class="eyebrow" data-en="Why work with us">لماذا تعمل معنا</span><h2 data-en="We invest in the people who care for our children">نستثمر في من يرعون أطفالنا</h2></div>
+      <div class="perks" id="perks"></div>
+    </div>
+  </section>
+  <section class="block" id="roles">
+    <div class="wrap">
+      <div class="head" data-r><span class="eyebrow" data-en="Open roles">الوظائف المتاحة</span><h2 data-en="Find your place on the team">جد مكانك في الفريق</h2><p class="note" data-en="Sample roles for the prototype. Replace with real openings.">وظائف تجريبية للنموذج، استبدلها بالوظائف الفعلية.</p></div>
+      <div class="jobbar">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="jq" type="search" data-en-ph="Search roles…" placeholder="ابحث عن وظيفة…" aria-label="Search roles"></div>
+        <div class="tabs" style="margin:0" role="tablist" id="jobTabs"></div>
+      </div>
+      <div class="jobs" id="jobList"></div>
+      <p class="empty note" id="jobEmpty" hidden style="text-align:center;padding:30px" data-en="No roles match. Try another search, or join our talent pool.">لا توجد وظائف مطابقة. جرّب بحثًا آخر أو انضم لقائمة المواهب.</p>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="wrap">
+      <div class="head" data-r><span class="eyebrow" data-en="Hiring process">مراحل التوظيف</span><h2 data-en="Clear, respectful and quick">واضحة ومحترمة وسريعة</h2></div>
+      <div class="hsteps">
+        <div class="card hs" data-r><b data-en="Apply online">التقديم الإلكتروني</b><span data-en="Send your CV and a short note.">أرسل سيرتك ونبذة قصيرة.</span><small data-en="5 minutes">5 دقائق</small></div>
+        <div class="card hs" data-r style="--d:.08s"><b data-en="Intro call">مكالمة تعارف</b><span data-en="A short call with HR about you and the role.">مكالمة قصيرة مع الموارد البشرية.</span><small data-en="20 minutes">20 دقيقة</small></div>
+        <div class="card hs" data-r style="--d:.16s"><b data-en="Interview &amp; case">المقابلة ودراسة حالة</b><span data-en="Meet the team and discuss a sample case.">تلتقي الفريق وتناقش حالة نموذجية.</span><small data-en="1 hour">ساعة واحدة</small></div>
+        <div class="card hs" data-r style="--d:.24s"><b data-en="Offer &amp; onboarding">العرض والتهيئة</b><span data-en="A clear offer and a supported first month.">عرض واضح وشهر أول بإشراف ومرافقة.</span><small data-en="Welcome!">أهلًا بك!</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="head center" data-r><span class="eyebrow" data-en="Candidate FAQ">أسئلة المتقدمين</span><h2 data-en="Good to know">معلومات تهمك</h2></div>
+      <div class="faq" data-r>
+        <details><summary data-en="Do I need a professional license?">هل يلزم ترخيص مهني؟</summary><p class="a" data-en="For therapy and specialist roles, yes, or eligibility to obtain one. We support the process.">لوظائف العلاج والأخصائيين نعم، أو أهلية الحصول عليه، ونساعدك في الإجراءات.</p></details>
+        <details><summary data-en="Do you hire fresh graduates?">هل توظفون حديثي التخرج؟</summary><p class="a" data-en="Yes, for selected roles, with a structured supervision program.">نعم في وظائف محددة، ضمن برنامج إشراف منظم.</p></details>
+        <details><summary data-en="How long until I hear back?">متى أتلقى الرد؟</summary><p class="a" data-en="We aim to reply to every application. [Confirm response time].">نسعى للرد على كل طلب. [تأكيد مدة الرد]</p></details>
+      </div>
+      <div class="cta" style="margin-top:40px" data-r><div><h2 data-en="Don't see your role?">لم تجد تخصصك؟</h2><p data-en="Join our talent pool and we'll reach out when a matching role opens.">انضم لقائمة المواهب وسنتواصل معك عند توفر وظيفة مناسبة.</p></div><div class="acts"><a href="#job-apply" class="btn btn-white" data-en="Join talent pool">انضم لقائمة المواهب</a><button class="btn ghost" data-share="careers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-en="Share careers">شارك الوظائف</span></button></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== JOB APPLY ===================== -->
+<div class="page" data-page="job-apply">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home" data-en="Home">الرئيسية</a> / <a href="#careers" data-en="Careers">الوظائف</a></div><h1 id="jaTitle"></h1><p data-en="We read every application carefully.">نقرأ كل طلب بعناية.</p></div></div>
+  <div class="pbody"><div class="wrap" style="max-width:860px">
+    <form class="card formcard" id="jobForm" novalidate>
+      <div id="jobBody">
+        <h2 class="sub" style="margin-top:0" data-en="Position">الوظيفة</h2>
+        <div class="f"><select id="jRole" aria-label="Position"></select></div>
+        <h2 class="sub" data-en="About you">بياناتك</h2>
+        <div class="grid2">
+          <div class="f"><label for="j1"><span data-en="Full name">الاسم الكامل</span> <span class="req">*</span></label><input id="j1" required autocomplete="name"><span class="err" data-en="Required">مطلوب</span></div>
+          <div class="f"><label for="j2"><span data-en="Email">البريد</span> <span class="req">*</span></label><input id="j2" type="email" dir="ltr" required autocomplete="email"><span class="err" data-en="Check the email">تحقق من البريد</span></div>
+          <div class="f"><label for="j3"><span data-en="Mobile">الجوال</span> <span class="req">*</span></label><input id="j3" type="tel" dir="ltr" inputmode="tel" required><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+          <div class="f"><label for="j4" data-en="City">المدينة</label><input id="j4" autocomplete="address-level2"></div>
+        </div>
+        <h2 class="sub" data-en="Experience">الخبرة</h2>
+        <div class="grid2">
+          <div class="f"><label for="j5" data-en="Years of experience">سنوات الخبرة</label><select id="j5"><option>0–1</option><option>2–4</option><option>5–9</option><option>10+</option></select></div>
+          <div class="f"><label for="j6" data-en="Highest qualification">أعلى مؤهل</label><select id="j6"><option data-en="Diploma">دبلوم</option><option data-en="Bachelor's">بكالوريوس</option><option data-en="Master's">ماجستير</option><option data-en="PhD">دكتوراه</option></select></div>
+          <div class="f"><label for="j7" data-en="License number (if any)">رقم الترخيص (إن وجد)</label><input id="j7"></div>
+          <div class="f"><label for="j8" data-en="Available from">متاح للعمل من</label><input id="j8" type="date"></div>
+          <div class="f full"><label for="j9" data-en="LinkedIn (optional)">LinkedIn (اختياري)</label><input id="j9" type="url" dir="ltr" placeholder="https://"></div>
+        </div>
+        <h2 class="sub" data-en="Documents">المستندات</h2>
+        <label class="drop"><input type="file" id="jcv" accept=".pdf,.doc,.docx"><b data-en="Upload your CV">ارفع سيرتك الذاتية</b> <span class="req">*</span><br><span class="dn" data-en="PDF or Word">PDF أو Word</span></label>
+        <p class="f"><span class="err" id="cvErr" data-en="Please attach your CV">يرجى إرفاق السيرة الذاتية</span></p>
+        <div class="f full" style="margin-top:12px"><label for="j10" data-en="Why Aymalia? (optional)">لماذا أيماليا؟ (اختياري)</label><textarea id="j10"></textarea></div>
+        <div class="f full" style="margin-top:12px"><label class="check"><input type="checkbox" required><span data-en="I confirm the information is accurate and agree to its use for recruitment.">أؤكد صحة البيانات وأوافق على استخدامها لأغراض التوظيف.</span></label><span class="err" data-en="Please confirm">يرجى التأكيد</span></div>
+        <button class="btn btn-primary" style="margin-top:20px" data-en="Submit application">أرسل الطلب</button>
+      </div>
+      <div class="success" id="jobOk" hidden><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2 data-en="Thanks for applying!">شكرًا لتقديمك!</h2><p data-en="HR will review your application and contact shortlisted candidates.">سيراجع فريق الموارد البشرية طلبك ويتواصل مع المرشحين.</p><div class="ref" id="jobRef"></div><div class="row-c"><a href="#careers" class="btn btn-outline" data-en="More roles">وظائف أخرى</a><button type="button" class="btn btn-primary" data-share="careers" data-en="Share with a friend">شاركها مع صديق</button></div></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- ===================== PORTAL ===================== -->
+<div class="page" data-page="portal">
+  <div id="pLogin" class="portal-login">
+    <div class="pl-side">
+      <svg class="deco" viewBox="-160 -160 320 320" aria-hidden="true"><path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g></svg>
+      <span class="kicker" style="background:rgba(255,255,255,.12);color:#fff;align-self:flex-start"><i></i><span data-en="Parent portal">بوابة أولياء الأمور</span></span>
+      <h1 data-en="Your child's journey, in one place">رحلة طفلك.. في مكان واحد</h1>
+      <p data-en="Follow goals, sessions, attendance and reports, message the team and pay fees securely.">تابع الأهداف والجلسات والحضور والتقارير، وتواصل مع الفريق، وادفع الرسوم بأمان.</p>
+      <ul>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><span data-en="Individual plan progress">تقدّم الخطة الفردية</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><span data-en="Sessions &amp; attendance">الجلسات والحضور</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><span data-en="Messages with therapists">الرسائل مع المعالجين</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i><span data-en="Fees &amp; payments">الرسوم والمدفوعات</span></li>
+      </ul>
+    </div>
+    <div class="pl-form"><div class="box">
+      <div id="lg1">
+        <h2 data-en="Sign in">تسجيل الدخول</h2>
+        <p class="note" data-en="We'll send a verification code to your mobile.">سنرسل رمز تحقق إلى جوالك.</p>
+        <div class="seg" role="group"><button type="button" aria-pressed="true" data-m="mobile" data-en="Mobile number">رقم الجوال</button><button type="button" aria-pressed="false" data-m="id" data-en="ID number">رقم الهوية</button></div>
+        <form id="lgForm" novalidate><div class="f"><label for="lgIn" id="lgLbl" data-en="Mobile number">رقم الجوال</label><input id="lgIn" dir="ltr" inputmode="numeric" required placeholder="05xxxxxxxx"><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+        <button class="btn btn-primary btn-block" style="margin-top:16px" data-en="Send code">إرسال الرمز</button></form>
+      </div>
+      <div id="lg2" hidden>
+        <button type="button" class="linkbtn" id="lgBack" style="padding:0">‹ <span data-en="Change number">تغيير الرقم</span></button>
+        <h2 style="margin-top:8px" data-en="Enter the code">أدخل الرمز</h2>
+        <p class="note" id="lgSent"></p>
+        <form id="otpForm"><div class="otp"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 4"></div><p class="f" style="text-align:center"><span class="err" id="otpErr" data-en="Wrong code. Try 1234 in the demo.">رمز غير صحيح، جرّب 1234 في النسخة التجريبية.</span></p>
+        <button class="btn btn-primary btn-block" data-en="Verify &amp; sign in">تحقق وادخل</button></form>
+        <p class="note" style="text-align:center;margin-top:12px"><span data-en="Didn't get it?">لم يصلك؟</span> <button type="button" class="linkbtn" id="resend" style="display:inline-flex"></button></p>
+      </div>
+      <div class="demo"><span data-en="Demo:">تجريبي:</span> <b>0551234567</b> · <span data-en="code">الرمز</span> <b>1234</b></div>
+    </div></div>
+  </div>
+
+  <div id="pApp" class="pshell" hidden>
+    <aside class="pside">
+      <div class="kid-switch" id="kids"></div>
+      <ul class="pnav" id="pnav"></ul>
+      <div style="margin-top:auto;padding-top:16px"><button class="btn btn-outline btn-sm btn-block" id="logout" data-en="Sign out">تسجيل الخروج</button></div>
+    </aside>
+    <div class="pmain">
+      <div class="ptop"><div><h1 id="pTitle"></h1><p id="pSub"></p></div><div style="display:flex;gap:8px"><div style="position:relative"><button class="icon-btn notif" id="bell" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot" id="bellDot"></span></button><div class="npanel card" id="notifPanel"><div class="nph"><b data-en="Notifications">الإشعارات</b><button class="linkbtn" id="markAll" data-en="Mark all read">تحديد الكل كمقروء</button></div><div id="notifList"></div></div></div><button class="btn btn-primary btn-sm" data-pgo="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-en="New request">طلب جديد</span></button></div></div>
+
+      <div class="pview" data-v="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="pgrid">
+          <div class="card pcard"><h3><span data-en="Plan progress">تقدّم الخطة الفردية</span><button class="linkbtn" data-pgo="plan" data-en="View all">عرض الكل</button></h3><div id="ovGoals"></div></div>
+          <div class="card pcard"><h3><span data-en="Today's sessions">جلسات اليوم</span><button class="linkbtn" data-pgo="schedule" data-en="Schedule">الجدول</button></h3><div id="ovSess"></div></div>
+          <div id="scardWrap"></div>
+          <div class="card pcard"><h3><span data-en="Latest from the team">آخر المستجدات</span><button class="linkbtn" data-pgo="messages" data-en="Messages">الرسائل</button></h3><div id="ovNews"></div></div>
+        </div>
+      </div>
+      <div class="pview" data-v="plan"><div class="pgrid"><div class="card pcard"><h3 data-en="Individual plan goals">أهداف الخطة الفردية</h3><div id="planGoals"></div></div><div class="card pcard"><h3 data-en="Care team">فريق الرعاية</h3><div id="team"></div><button class="btn btn-outline btn-sm" style="margin-top:12px" data-pgo="requests" data-rt="meet" data-en="Request a plan meeting">طلب اجتماع لمراجعة الخطة</button></div></div></div>
+      <div class="pview" data-v="schedule"><div class="card pcard"><h3 data-en="This week">هذا الأسبوع</h3><div class="week" id="week"></div></div></div>
+      <div class="pview" data-v="attendance"><div class="pgrid"><div class="card pcard"><h3><button class="xbtn" id="calPrev" aria-label="Previous month" style="width:34px;height:34px;font-size:16px">‹</button><span id="calT"></span><button class="xbtn" id="calNext" aria-label="Next month" style="width:34px;height:34px;font-size:16px">›</button></h3><div class="cal" id="cal"></div><div class="legend"><span><i style="background:var(--soft-teal)"></i><span data-en="Present">حاضر</span></span><span><i style="background:var(--soft-gold)"></i><span data-en="Late">متأخر</span></span><span><i style="background:#FDECEA"></i><span data-en="Absent">غائب</span></span></div></div><div class="card pcard"><h3 data-en="Summary">الملخص</h3><div id="attSum"></div><button class="btn btn-outline btn-sm" style="margin-top:14px" data-pgo="requests" data-rt="absence" data-en="Report an absence">الإبلاغ عن غياب</button></div></div></div>
+      <div class="pview" data-v="reports"><div class="pgrid"><div class="card pcard"><h3 data-en="Reports &amp; documents">التقارير والمستندات</h3><div id="reports"></div></div><form class="card pcard" id="upF"><h3 data-en="Share a document with the team">مشاركة مستند مع الفريق</h3><p class="note" style="margin-bottom:12px" data-en="Medical reports, school reports or prescriptions.">تقارير طبية أو مدرسية أو وصفات.</p><label class="drop"><input type="file" id="upFile"><b data-en="Choose a file">اختر ملفًا</b><br><span class="dn" data-en="PDF, images or Word">PDF أو صور أو Word</span></label><button class="btn btn-primary btn-sm" style="margin-top:12px" data-en="Upload">رفع</button></form></div></div>
+      <div class="pview" data-v="messages"><div class="card msgs"><div class="threads" id="threads"></div><div class="chat"><div class="hd" id="chatHd"></div><div class="bd" id="chatBd"></div><form id="chatF"><input id="chatIn" autocomplete="off" aria-label="Message" data-en-ph="Write a message…" placeholder="اكتب رسالة…"><button class="btn btn-primary btn-sm" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form></div></div></div>
+      <div class="pview" data-v="fees"><div class="kpis" id="feeK" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div class="card pcard"><h3><span data-en="Invoices">الفواتير</span><button class="linkbtn" data-doc="statement" data-en="Account statement">كشف الحساب</button></h3><div class="tbwrap"><table class="tb" id="inv"></table></div></div></div>
+      <div class="pview" data-v="profile"><div class="pgrid">
+        <form class="card pcard" id="profF" novalidate><h3 data-en="Parent details">بيانات ولي الأمر</h3><div class="grid2">
+          <div class="f"><label for="pf1" data-en="Full name">الاسم الكامل</label><input id="pf1" value="[اسم ولي الأمر]" required><span class="err" data-en="Required">مطلوب</span></div>
+          <div class="f"><label for="pf2" data-en="Mobile">الجوال</label><input id="pf2" dir="ltr" value="0551234567" type="tel" required><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+          <div class="f"><label for="pf3" data-en="Email">البريد</label><input id="pf3" dir="ltr" type="email" placeholder="name@example.com"></div>
+          <div class="f"><label for="pf4" data-en="Relationship">صلة القرابة</label><select id="pf4"><option data-en="Father">الأب</option><option data-en="Mother">الأم</option><option data-en="Guardian">ولي أمر</option></select></div>
+          <div class="f full"><label for="pf5" data-en="Emergency contact">جهة اتصال للطوارئ</label><input id="pf5" dir="ltr" type="tel" placeholder="05xxxxxxxx"></div>
+        </div><button class="btn btn-primary btn-sm" style="margin-top:16px" data-en="Save changes">حفظ التغييرات</button></form>
+        <div class="card pcard"><h3 data-en="Notifications">الإشعارات</h3>
+          <label class="tog"><span><b data-en="Session reminders">تذكير بالجلسات</b><small data-en="A day before each session">قبل كل جلسة بيوم</small></span><input type="checkbox" checked data-pref="rem"><i></i></label>
+          <label class="tog"><span><b data-en="Progress reports">تقارير التقدّم</b><small data-en="When a new report is ready">عند صدور تقرير جديد</small></span><input type="checkbox" checked data-pref="rep"><i></i></label>
+          <label class="tog"><span><b data-en="Fee reminders">تذكير بالرسوم</b><small data-en="Before the due date">قبل موعد الاستحقاق</small></span><input type="checkbox" checked data-pref="fee"><i></i></label>
+          <label class="tog"><span><b>WhatsApp</b><small data-en="Also send via WhatsApp">الإرسال أيضًا عبر واتساب</small></span><input type="checkbox" data-pref="wa"><i></i></label>
+          <h3 style="margin-top:18px" data-en="Display">العرض</h3>
+          <div class="seg" style="margin:0"><button type="button" id="pfLang" data-en="العربية">English</button><button type="button" id="pfTheme" data-en="Dark mode">الوضع الداكن</button></div>
+          <h3 style="margin-top:18px" data-en="Authorized pick-up">المخوّلون بالاستلام</h3><div id="pickups"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="addPick" data-en="Add a person">إضافة شخص</button>
+        </div>
+      </div></div>
+      <div class="pview" data-v="requests"><div class="pgrid"><form class="card pcard" id="reqF" novalidate><h3 data-en="New request">طلب جديد</h3><div class="f" style="margin-bottom:12px"><label for="r1" data-en="Request type">نوع الطلب</label><select id="r1"></select></div><div class="f" style="margin-bottom:12px"><label for="r2" data-en="Preferred date (optional)">التاريخ المفضل (اختياري)</label><input id="r2" type="date"></div><div class="f"><label for="r3"><span data-en="Details">التفاصيل</span> <span class="req">*</span></label><textarea id="r3" required></textarea><span class="err" data-en="Required">مطلوب</span></div><button class="btn btn-primary" style="margin-top:14px" data-en="Send request">إرسال الطلب</button></form><div class="card pcard"><h3 data-en="My requests">طلباتي</h3><div id="reqList"></div></div></div></div>
+    </div>
+    <nav class="ptabs" id="ptabs" aria-label="Portal"></nav>
+  </div>
+</div>
+</main>
+
+<footer id="footer"><div class="wrap">
+  <div class="cols">
+    <div><a href="#home" class="brand"><svg viewBox="-150 -150 300 300" aria-hidden="true"><path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g></svg><span><b data-en="AYMALIA">أيماليا</b><small>EDUCATION · REHAB</small></span></a><p class="tag" data-en="Diversity · Inclusion · Excellence">تنوع · شمول · تميز</p></div>
+    <div><h4 data-en="Families">للأسر</h4><ul><li><a href="#apply" data-en="Apply now">قدّم الآن</a></li><li><a href="#assessment" data-en="Free assessment">التقييم المجاني</a></li><li><a href="#portal" data-en="Parent portal">بوابة أولياء الأمور</a></li><li><a href="#faq" data-en="FAQ">الأسئلة الشائعة</a></li></ul></div>
+    <div><h4 data-en="Aymalia">أيماليا</h4><ul><li><a href="#programs" data-en="Programs">البرامج</a></li><li><a href="#careers" data-en="Careers">الوظائف</a></li><li><a href="#contact" data-en="Contact">تواصل معنا</a></li></ul></div>
+    <div><h4 data-en="Reach us">تواصل</h4><ul><li class="cfg" data-k="phone"></li><li class="cfg" data-k="email"></li><li class="cfg" data-k="address"></li></ul></div>
+  </div>
+  <div class="bottom"><span data-en="© Aymalia Education &amp; Rehabilitation">© أيماليا للتعليم والتأهيل</span><span data-en="Prototype · content to be confirmed">نموذج أولي · المحتوى قابل للتعديل</span></div>
+</div></footer>
+
+<a href="#apply" class="fapply" id="fapply"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span data-en="Apply now">قدّم الآن</span></a>
+<button class="fab" id="fab" aria-label="Chat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+<div class="card bot" id="bot" role="dialog" aria-label="Assistant">
+  <header><svg class="s" viewBox="-150 -150 300 300" aria-hidden="true"><path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g></svg><div><b data-en="Aymalia assistant">مساعد أيماليا</b><small data-en="Replies instantly">يرد فورًا</small></div><button id="botX" aria-label="Close">×</button></header>
+  <div class="body" id="botBody"></div><div class="qchips" id="botChips"></div>
+  <form id="botForm"><input id="botIn" autocomplete="off" aria-label="Message" data-en-ph="Type your question…" placeholder="اكتب سؤالك…"><button aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+</div>
+
+<div class="modal sheet" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="apTitle"><div class="card wide">
+  <div class="aphead"><div class="mhd"><div><span class="kicker" style="font-size:12.5px;padding:4px 12px"><i></i><span data-en="About 5 minutes">نحو 5 دقائق</span></span><h3 id="apTitle" style="margin-top:8px;font-size:1.45rem" data-en="Apply now">قدّم الآن</h3></div><button class="xbtn" data-close aria-label="Close">×</button></div>
+  <ol class="wtop" id="wsteps"><li class="cur"><i>1</i><span data-en="Your child">طفلك</span></li><li><i>2</i><span data-en="Needs">الاحتياجات</span></li><li><i>3</i><span data-en="Parent">ولي الأمر</span></li><li><i>4</i><span data-en="Review">المراجعة</span></li></ol>
+  <div class="bar" style="margin:12px 0 0"><span id="wbar"></span></div><p class="note" id="wcount" hidden></p></div>
+  <div class="apbody"><form id="applyForm" novalidate>
+      <div class="wstep on" data-s="1"><h2 style="font-size:1.35rem;margin-bottom:18px" data-en="About your child">عن طفلك</h2><div class="grid2">
+        <div class="f"><label for="a1"><span data-en="Child's name">اسم الطفل</span> <span class="req">*</span></label><input id="a1" name="cname" required><span class="err" data-en="Required">مطلوب</span></div>
+        <div class="f"><label for="a2"><span data-en="Date of birth">تاريخ الميلاد</span> <span class="req">*</span></label><input id="a2" name="dob" type="date" required><span class="err" data-en="Required">مطلوب</span></div>
+        <div class="f"><label for="a3" data-en="Gender">الجنس</label><select id="a3" name="gender"><option data-en="Boy">ذكر</option><option data-en="Girl">أنثى</option></select></div>
+        <div class="f"><label for="a4" data-en="Current school (if any)">المدرسة الحالية (إن وجدت)</label><input id="a4" name="school"></div>
+      </div></div>
+      <div class="wstep" data-s="2"><h2 style="font-size:1.35rem;margin-bottom:6px" data-en="What support do you need?">ما الدعم الذي تحتاجه؟</h2><p class="note" style="margin-bottom:16px" data-en="Choose any. Not sure? We'll help.">اختر ما يناسب، وإن لم تكن متأكدًا سنساعدك.</p><div class="opt-grid" id="optProgs"></div>
+        <div class="f full" style="margin-top:14px"><label for="a5" data-en="In your words (optional)">بكلماتك (اختياري)</label><textarea id="a5" name="desc"></textarea></div>
+        <label class="drop" style="margin-top:12px"><input type="file" multiple><b data-en="Attach reports (optional)">إرفاق التقارير (اختياري)</b><br><span class="dn" data-en="PDF, images or Word">PDF أو صور أو Word</span></label></div>
+      <div class="wstep" data-s="3"><h2 style="font-size:1.35rem;margin-bottom:18px" data-en="How can we reach you?">كيف نتواصل معك؟</h2><div class="grid2">
+        <div class="f"><label for="a6"><span data-en="Parent name">اسم ولي الأمر</span> <span class="req">*</span></label><input id="a6" name="pname" required autocomplete="name"><span class="err" data-en="Required">مطلوب</span></div>
+        <div class="f"><label for="a7"><span data-en="Mobile">الجوال</span> <span class="req">*</span></label><input id="a7" name="phone" type="tel" dir="ltr" required autocomplete="tel" inputmode="tel"><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+        <div class="f"><label for="a8" data-en="Email">البريد</label><input id="a8" name="email" type="email" dir="ltr" autocomplete="email"><span class="err" data-en="Check the email">تحقق من البريد</span></div>
+        <div class="f"><label for="a9" data-en="Preferred branch">الفرع المفضل</label><select id="a9" name="branch"><option data-en="[Branch 1]">[الفرع 1]</option><option data-en="[Branch 2]">[الفرع 2]</option></select></div>
+      </div></div>
+      <div class="wstep" data-s="4"><h2 style="font-size:1.35rem;margin-bottom:18px" data-en="Review">المراجعة</h2><dl class="summary" id="sumList"></dl>
+        <div class="f full" style="margin-top:16px"><label class="check"><input type="checkbox" required><span data-en="I agree to be contacted and that my child's data stays confidential.">أوافق على التواصل معي والحفاظ على سرية بيانات طفلي.</span></label><span class="err" data-en="Please agree">يرجى الموافقة</span></div></div>
+      <div class="wnav" id="wnav"><button type="button" class="btn btn-outline" id="wback" data-en="Back">السابق</button><button type="button" class="btn btn-primary" id="wnext">التالي</button></div>
+      <div class="success" id="applyOk" hidden><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2 data-en="Application received!">استلمنا طلبك!</h2><p data-en="We'll call you to book a free assessment.">سنتصل بك لحجز جلسة التقييم المجانية.</p><div class="ref" id="applyRef"></div><div class="row-c"><a href="#assessment" class="btn btn-primary" data-close data-en="Pick an assessment time">اختر موعد التقييم</a><button type="button" class="btn btn-outline" data-share="site" data-en="Share with a family">شاركها مع أسرة</button></div></div>
+    </form></div>
+</div></div>
+<div class="modal" id="inqModal" role="dialog" aria-modal="true"><div class="card">
+  <div class="mhd"><div><h3 data-en="Quick inquiry">استفسار سريع</h3><p class="note" id="inqSub"></p></div><button class="xbtn" data-close aria-label="Close">×</button></div>
+  <form id="qForm" novalidate style="margin-top:14px"><div class="grid2">
+    <div class="f"><label for="q1"><span data-en="Name">الاسم</span> <span class="req">*</span></label><input id="q1" required autocomplete="name"><span class="err" data-en="Required">مطلوب</span></div>
+    <div class="f"><label for="q2"><span data-en="Mobile">الجوال</span> <span class="req">*</span></label><input id="q2" type="tel" dir="ltr" inputmode="tel" required><span class="err" data-en="Enter a valid number">رقم غير صحيح</span></div>
+    <div class="f full"><label for="q3" data-en="Your question">سؤالك</label><textarea id="q3"></textarea></div>
+  </div><button class="btn btn-primary btn-block" style="margin-top:16px" data-en="Send">إرسال</button></form>
+</div></div>
+
+<div class="modal" id="payModal" role="dialog" aria-modal="true"><div class="card">
+  <div class="mhd"><div><h3 data-en="Pay invoice">سداد الفاتورة</h3><p class="note" id="payFor"></p></div><button class="xbtn" data-close aria-label="Close">×</button></div>
+  <div id="payBody">
+    <div class="pay-methods" id="pms"></div>
+    <form id="payF" novalidate>
+      <div id="cardFields" class="grid2">
+        <div class="f full"><label for="p1" data-en="Card number">رقم البطاقة</label><input id="p1" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="4111 1111 1111 1111" required><span class="err" data-en="Required">مطلوب</span></div>
+        <div class="f"><label for="p2" data-en="Expiry">تاريخ الانتهاء</label><input id="p2" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="MM/YY" required><span class="err" data-en="Required">مطلوب</span></div>
+        <div class="f"><label for="p3">CVV</label><input id="p3" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="4" required><span class="err" data-en="Required">مطلوب</span></div>
+      </div>
+      <p id="sadadNote" class="demo" hidden data-en="Use this SADAD bill number in your banking app: 099 [biller code] + invoice number.">استخدم رقم فاتورة سداد في تطبيق البنك: 099 [رمز المفوتر] + رقم الفاتورة.</p>
+      <p class="note" style="margin-top:12px" data-en="Demo only. No real payment is made.">نسخة تجريبية، لا يتم أي دفع حقيقي.</p>
+      <button class="btn btn-primary btn-block" style="margin-top:14px" id="payBtn"></button>
+    </form>
+  </div>
+  <div class="success" id="payOk" hidden><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2 data-en="Payment successful">تم السداد بنجاح</h2><div class="ref" id="payRef"></div><button type="button" class="btn btn-outline" data-close data-en="Done">تم</button></div>
+</div></div>
+
+<div class="modal" id="docModal" role="dialog" aria-modal="true"><div class="card" style="width:min(720px,100%);padding:0">
+  <div class="mhd" style="padding:16px 20px;border-bottom:1px solid var(--line);margin:0;align-items:center"><h3 id="docT" style="font-size:1.1rem"></h3><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" id="docPrint" data-en="Print / save PDF">طباعة / حفظ PDF</button><button class="xbtn" data-close aria-label="Close">×</button></div></div>
+  <div class="paper" id="docBody"></div>
+</div></div>
+<div class="drawer" id="jobDrawer" role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="panel" id="jdPanel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const CONFIG={phone:'',whatsapp:'',email:'',address:'',site:location.href.split('#')[0]};
+const PH={phone:['[رقم التواصل]','[Phone]'],whatsapp:['[رقم واتساب]','[WhatsApp]'],email:['[البريد الإلكتروني]','[Email]'],address:['[العنوان]','[Address]']};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;let lang='ar';const T=(a,e)=>lang==='ar'?a:e;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I={book:'<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',speech:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/>',brain:'<path d="M12 5a3 3 0 1 0-5.9.8A4 4 0 0 0 4 13a4 4 0 0 0 3 6 3 3 0 0 0 5 1V5zM12 5a3 3 0 1 1 5.9.8A4 4 0 0 1 20 13a4 4 0 0 1-3 6 3 3 0 0 1-5 1"/>',run:'<circle cx="13" cy="4" r="2"/><path d="M4 22l4-7 3 2 2-5 4 3M9 9l3-2 3 2 2 3"/>',seed:'<path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/>',puzzle:'<path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z"/>',clip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',arrow:'<path d="M15 6l-6 6 6 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',check:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 15l2 2 4-4"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',users:'<circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/>',grow:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',grad:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',shield:'<path d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',coffee:'<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/>'};
+const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const COL={edu:['#3FAE9B','var(--mist)','var(--accent)'],therapy:['#17405F','var(--sky)','var(--brand)'],rehab:['#2F6E9E','var(--lilac)','#2F6E9E'],family:['#E5A33D','var(--butter)','var(--gold-d)']};
+
+/* data */
+const CATS=[['all','الكل','All'],['edu','التعليم','Education'],['therapy','العلاج','Therapy'],['rehab','التأهيل','Rehabilitation'],['family','الأسرة','Family']];
+const P=[
+ {id:'early',cat:'edu',ic:'seed',ar:['التدخل المبكر','دعم مبكر في التواصل والحركة واللعب للأطفال الصغار.'],en:['Early intervention','Early support in communication, movement and play.']},
+ {id:'inclusive',cat:'edu',ic:'book',ar:['التعليم الدامج','فصول تراعي الفروق الفردية بمناهج معدّلة.'],en:['Inclusive education','Classes that adapt to each learner.']},
+ {id:'ld',cat:'edu',ic:'puzzle',ar:['صعوبات التعلّم','برامج علاجية في القراءة والكتابة والحساب.'],en:['Learning difficulties','Remedial reading, writing and maths.']},
+ {id:'speech',cat:'therapy',ic:'speech',ar:['النطق والتخاطب','تنمية اللغة والنطق والتواصل.'],en:['Speech & language','Language, speech and communication.']},
+ {id:'ot',cat:'therapy',ic:'hand',ar:['العلاج الوظيفي','مهارات اليد والتكامل الحسي والاستقلالية.'],en:['Occupational therapy','Fine motor, sensory and daily-living skills.']},
+ {id:'behavior',cat:'therapy',ic:'brain',ar:['تعديل السلوك','خطط سلوكية إيجابية تبني مهارات جديدة.'],en:['Behavior therapy','Positive plans that build new skills.']},
+ {id:'voc',cat:'rehab',ic:'tool',ar:['التأهيل المهني','مهارات العمل والحياة المستقلة للشباب.'],en:['Vocational rehab','Work and independent-living skills.']},
+ {id:'assess',cat:'rehab',ic:'clip',ar:['التقييم النفسي والتربوي','تقييم شامل يحدد نقاط القوة والاحتياجات.'],en:['Psycho-educational assessment','A full picture of strengths and needs.']},
+ {id:'family',cat:'family',ic:'home',ar:['إرشاد الأسرة','أدوات وثقة لدعم الطفل في البيت.'],en:['Family guidance','Tools to support your child at home.']}
+];
+const JOBS=[
+ {id:'sped',dep:'edu',ic:'grad',isNew:1,ar:['معلم/ة تربية خاصة','دوام كامل'],en:['Special education teacher','Full-time'],resp:[['تصميم وتنفيذ الخطط التعليمية الفردية','Design and deliver individual education plans'],['التعاون مع المعالجين والأسرة','Work closely with therapists and families'],['متابعة التقدّم وكتابة التقارير','Track progress and write reports']],req:[['بكالوريوس تربية خاصة','Bachelor\'s in special education'],['خبرة سنتين أو أكثر (مفضّل)','2+ years experience (preferred)'],['مهارات تواصل ممتازة','Excellent communication skills']]},
+ {id:'slp',dep:'therapy',ic:'speech',ar:['أخصائي/ة نطق وتخاطب','دوام كامل'],en:['Speech-language therapist','Full-time'],resp:[['تقييم اللغة والنطق','Assess speech and language'],['تقديم جلسات فردية وجماعية','Run individual and group sessions'],['تدريب الأسر على الأنشطة المنزلية','Coach families on home activities']],req:[['بكالوريوس علوم التخاطب','Bachelor\'s in speech-language pathology'],['ترخيص مهني ساري','Valid professional license'],['خبرة مع الأطفال','Experience with children']]},
+ {id:'ot',dep:'therapy',ic:'hand',isNew:1,ar:['أخصائي/ة علاج وظيفي','دوام كامل'],en:['Occupational therapist','Full-time'],resp:[['تقييم المهارات الحركية الدقيقة والحسية','Assess fine-motor and sensory skills'],['برامج تكامل حسي','Deliver sensory integration programs'],['أهداف الاستقلالية اليومية','Set daily-living independence goals']],req:[['بكالوريوس علاج وظيفي','Bachelor\'s in occupational therapy'],['ترخيص مهني ساري','Valid professional license'],['خبرة في التكامل الحسي (مفضّل)','Sensory integration experience (preferred)']]},
+ {id:'aba',dep:'therapy',ic:'brain',ar:['أخصائي/ة تحليل سلوك','دوام كامل'],en:['Behavior analyst','Full-time'],resp:[['تحليل السلوك الوظيفي','Conduct functional behavior assessments'],['كتابة الخطط السلوكية والإشراف عليها','Write and supervise behavior plans'],['تدريب الفريق والأسرة','Train staff and families']],req:[['شهادة في تحليل السلوك أو ما يعادلها','Behavior analysis credential or equivalent'],['خبرة سنتين','2 years experience'],['مهارات قيادية','Leadership skills']]},
+ {id:'shadow',dep:'edu',ic:'users',ar:['معلم/ة ظل','دوام جزئي'],en:['Shadow teacher','Part-time'],resp:[['مرافقة الطالب داخل الفصل','Support a student in class'],['تطبيق استراتيجيات الخطة','Apply plan strategies'],['التواصل اليومي مع المعلم والأسرة','Daily updates with teacher and family']],req:[['دبلوم أو بكالوريوس في مجال ذي صلة','Diploma or degree in a related field'],['صبر وحب للعمل مع الأطفال','Patience and love for working with children']]},
+ {id:'adm',dep:'admin',ic:'brief',ar:['منسق/ة قبول وعلاقات أسر','دوام كامل'],en:['Admissions & family relations coordinator','Full-time'],resp:[['استقبال استفسارات الأسر','Handle family inquiries'],['تنسيق مواعيد التقييم','Coordinate assessment bookings'],['متابعة رحلة الأسرة','Follow each family\'s journey']],req:[['بكالوريوس','Bachelor\'s degree'],['مهارات خدمة عملاء ممتازة','Excellent customer service skills'],['إتقان العربية والإنجليزية','Fluent Arabic and English']]}
+];
+const JCATS=[['all','الكل','All'],['edu','التعليم','Education'],['therapy','العلاج','Therapy'],['admin','الإدارة','Admin']];
+const PERKS=[['grad','تدريب مستمر','Ongoing training','ورش وشهادات وإشراف مهني.','Workshops, certificates and supervision.'],['users','عمل جماعي','Real teamwork','لا تعمل على حالة بمفردك.','You never work on a case alone.'],['grow','مسار مهني واضح','Clear career path','من أخصائي إلى مشرف.','From specialist to supervisor.'],['heart','أثر حقيقي','Real impact','ترى الفرق كل أسبوع.','See the difference every week.'],['shield','تأمين طبي','Medical insurance','[تأكيد التفاصيل]','[Confirm details]'],['coffee','بيئة داعمة','Supportive culture','تقدير ورعاية للفريق.','A team that looks after each other.'],['cal','إجازات واضحة','Clear leave policy','[تأكيد التفاصيل]','[Confirm details]'],['brief','أدوات حديثة','Modern tools','غرف ومواد علاجية حديثة.','Modern therapy rooms and materials.']];
+
+/* portal demo data */
+const KIDS=[
+ {id:'s',name:['سارة','Sara'],age:6,c:'#3FAE9B',prog:['التعليم الدامج · النطق','Inclusive ed · Speech'],sid:'AYM-24017',
+  goals:[['تكوين جمل من 4 كلمات','Uses 4-word sentences',72,'#3FAE9B',['النطق','Speech']],['اتباع تعليمات من خطوتين','Follows 2-step instructions',85,'#2F6E9E',['التعليم','Education']],['المشاركة في اللعب الجماعي','Joins group play',55,'#7A5CA8',['السلوك','Behavior']],['الإمساك الصحيح بالقلم','Correct pencil grip',40,'#D18F2A',['وظيفي','OT']]],
+  sess:[['08:30',['النطق والتخاطب','Speech therapy'],['أ. ريم','Ms. Reem'],'#3FAE9B'],['10:00',['الفصل الدامج','Inclusive class'],['أ. نورة','Ms. Noura'],'#2F6E9E'],['12:15',['العلاج الوظيفي','Occupational therapy'],['أ. خالد','Mr. Khaled'],'#D18F2A']],
+  att:{p:16,l:2,a:1}},
+ {id:'y',name:['يوسف','Yousef'],age:9,c:'#2F6E9E',prog:['تعديل السلوك · صعوبات التعلّم','Behavior · Learning support'],sid:'AYM-23104',
+  goals:[['القراءة بطلاقة لنص قصير','Reads a short text fluently',64,'#3FAE9B',['التعليم','Education']],['التحكم في الانفعال عند الانتظار','Stays calm while waiting',58,'#7A5CA8',['السلوك','Behavior']],['حل مسائل جمع من خانتين','2-digit addition',80,'#2F6E9E',['التعليم','Education']]],
+  sess:[['09:00',['صعوبات التعلّم','Learning support'],['أ. هدى','Ms. Huda'],'#3FAE9B'],['11:30',['تعديل السلوك','Behavior therapy'],['أ. سامي','Mr. Sami'],'#7A5CA8']],
+  att:{p:17,l:1,a:1}}
+];
+const INV=[['INV-1042',['رسوم الفصل الثاني','Term 2 fees'],'12,500','due','2026-12-30'],['INV-1031',['جلسات علاج إضافية','Extra therapy sessions'],'1,800','over','2026-12-01'],['INV-1018',['رسوم الفصل الأول','Term 1 fees'],'12,500','paid','2026-09-01']];
+const REQT=[['meet','طلب اجتماع مع الفريق','Meeting with the team'],['absence','الإبلاغ عن غياب','Report an absence'],['report','طلب تقرير','Request a report'],['resched','تغيير موعد جلسة','Reschedule a session'],['other','أخرى','Other']];
+let threads=[
+ {id:1,who:['أ. ريم · أخصائية النطق','Ms. Reem · Speech therapist'],c:'#3FAE9B',m:[['them',['سارة أبدعت اليوم في تكوين الجمل! جرّبوا لعبة البطاقات في البيت.','Sara did great with sentences today! Try the card game at home.'],'10:12'],['me',['رائع، شكرًا جزيلًا! سنجربها اليوم.','Wonderful, thank you! We\'ll try it today.'],'10:30']]},
+ {id:2,who:['إدارة القبول','Admissions office'],c:'#2F6E9E',m:[['them',['تذكير: اجتماع مراجعة الخطة يوم الأحد القادم الساعة 10.','Reminder: plan review meeting next Sunday at 10.'],'أمس']]},
+ {id:3,who:['أ. خالد · العلاج الوظيفي','Mr. Khaled · OT'],c:'#D18F2A',m:[['them',['أرسلت لكم تمارين بسيطة لتقوية قبضة اليد.','I\'ve shared simple exercises for hand grip.'],'الإثنين']]},
+ {id:4,who:['أ. نورة · معلمة الفصل','Ms. Noura · Class teacher'],c:'#2F6E9E',m:[['them',['أهلًا! يسعدني التواصل معكم بخصوص أي ملاحظة.','Hello! Happy to hear from you about anything.'],'الأحد']]}
+];
+let myReqs=[[['طلب تقرير','Request a report'],'2026-12-02',['قيد المعالجة','In progress']]];
+let kid=0,pv='overview',thread=1,logged=false;
+const NOTIFS=[{id:1,ic:'file',c:'#3FAE9B',t:['تقرير التقدّم الشهري جاهز','Monthly progress report is ready'],w:['منذ ساعتين','2 hours ago'],go:'reports',u:1},{id:2,ic:'card',c:'#E5A33D',t:['فاتورة INV-1031 متأخرة','Invoice INV-1031 is overdue'],w:['أمس','Yesterday'],go:'fees',u:1},{id:3,ic:'chat',c:'#17405F',t:['رسالة جديدة من أ. ريم','New message from Ms. Reem'],w:['اليوم 10:12','Today 10:12'],go:'messages',u:1},{id:4,ic:'cal',c:'#2F6E9E',t:['اجتماع مراجعة الخطة الأحد 10:00','Plan review meeting Sunday 10:00'],w:['منذ يومين','2 days ago'],go:'plan',u:0}];
+let unreadTh=new Set([1,2,3]),calOff=0,pickups=[['[اسم السائق]','[Driver name]','0500000000']];
+const PNAV=[['overview','grid','الرئيسية','Overview'],['plan','target','الخطة الفردية','Plan & goals'],['schedule','cal','الجدول','Schedule'],['attendance','check','الحضور','Attendance'],['reports','file','التقارير','Reports'],['messages','chat','الرسائل','Messages'],['fees','card','الرسوم','Fees'],['requests','inbox','الطلبات','Requests'],['profile','users','الملف والإعدادات','Profile & settings']];
+
+/* i18n */
+const i18n=$$('[data-en]');i18n.forEach(e=>e.dataset.ar=e.innerHTML);
+const ph=$$('[data-en-ph]');ph.forEach(e=>e.dataset.arPh=e.placeholder);
+function splitH1(){const h=$('#h1');h.classList.remove('in');
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.className='w';s.textContent=w;f.append(s)});c.replaceWith(f)}else walk(c)})};
+  walk(h);$$('#h1 .w').forEach((w,i)=>w.style.transitionDelay=(.08*i+.15)+'s');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')))}
+function setLang(l,anim){const go=()=>{lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  i18n.forEach(e=>e.innerHTML=l==='ar'?e.dataset.ar:e.dataset.en);ph.forEach(e=>e.placeholder=l==='ar'?e.dataset.arPh:e.dataset.enPh);
+  $('#langBtn').textContent=l==='ar'?'EN':'ع';document.title=T('أيماليا | للتعليم والتأهيل','Aymalia | Education & Rehabilitation');
+  splitH1();renderAll();store.set('aym-lang',l)};
+  if(anim&&!reduce){document.body.classList.add('switching');setTimeout(()=>{go();document.body.classList.remove('switching')},200)}else go()}
+$('#langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar',true);
+function setTheme(t){root.dataset.theme=t;store.set('aym-theme',t);$('#themeBtn').innerHTML=svg(t==='dark'?'sun':'moon')}
+$('#themeBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+/* render */
+let pTab='all',jTab='all',jq='';
+function renderAll(){
+  $$('.cfg').forEach(e=>{const k=e.dataset.k;e.textContent=CONFIG[k]||T(...PH[k])});
+  $('#ciPhone').href=CONFIG.phone?'tel:'+CONFIG.phone:'#contact';$('#ciMail').href=CONFIG.email?'mailto:'+CONFIG.email:'#contact';$('#ciWa').href=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp.replace(/\D/g,''):'#contact';
+  $('#progTabs').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${c[0]===pTab}" data-c="${c[0]}">${T(c[1],c[2])}</button>`).join('');renderProgs();
+  const keep=$$('#optProgs input:checked').map(i=>i.value);
+  $('#optProgs').innerHTML=P.map(p=>`<label class="opt"><input type="checkbox" name="progs" value="${p.id}" ${keep.includes(p.id)?'checked':''}><span><b>${T(p.ar[0],p.en[0])}</b><span>${T(p.ar[1],p.en[1])}</span></span></label>`).join('')+`<label class="opt"><input type="checkbox" name="progs" value="unsure" ${keep.includes('unsure')?'checked':''}><span><b>${T('لست متأكدًا','Not sure yet')}</b><span>${T('نقترح بعد التقييم.','We\'ll suggest after the assessment.')}</span></span></label>`;
+  const kb=$('#bookTypes input:checked')?.value||'inperson';
+  $('#bookTypes').innerHTML=[['inperson','حضوري','In person','لقاء ومراقبة الطفل في المركز.','Meet and observe your child at the center.'],['online','عن بُعد','Online','مكالمة فيديو أولية مع الأسرة.','A first video call with the family.']].map(o=>`<label class="opt"><input type="radio" name="bt" value="${o[0]}" ${o[0]===kb?'checked':''}><span><b>${T(o[1],o[2])}</b><span>${T(o[3],o[4])}</span></span></label>`).join('');
+  renderDays();renderSlots();
+  $('#perks').innerHTML=PERKS.map((p,i)=>`<div class="card perk" data-r style="--d:${(i%4)*.06}s"><span class="i">${svg(p[0])}</span><b>${T(p[1],p[2])}</b><span>${T(p[3],p[4])}</span></div>`).join('');
+  $('#jobTabs').innerHTML=JCATS.map(c=>`<button role="tab" aria-selected="${c[0]===jTab}" data-c="${c[0]}">${T(c[1],c[2])}</button>`).join('');renderJobs();
+  const jr=$('#jRole').value;$('#jRole').innerHTML=JOBS.map(j=>`<option value="${j.id}">${T(j.ar[0],j.en[0])}</option>`).join('')+`<option value="pool">${T('قائمة المواهب (تخصص آخر)','Talent pool (other role)')}</option>`;$('#jRole').value=pendingRole||jr||'pool';jaTitle();
+  $('#r1').innerHTML=REQT.map(r=>`<option value="${r[0]}">${T(r[1],r[2])}</option>`).join('');
+  updateWizard();renderBot();if(logged)renderPortal();else renderLoginTxt();
+  observe($$('[data-r]:not(.in)'));
+}
+function renderProgs(){$('#progGrid').innerHTML=P.filter(p=>pTab==='all'||p.cat===pTab).map((p,i)=>{const d=p[lang],cat=CATS.find(c=>c[0]===p.cat);return `<article class="card prog" data-r style="--d:${(i%3)*.07}s;--c:${COL[p.cat][0]};--ct:${COL[p.cat][1]};--cd:${COL[p.cat][2]}"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="ic">${svg(p.ic)}</div><span class="badge" style="background:var(--ct);color:var(--cd)">${T(cat[1],cat[2])}</span></div><h3>${d[0]}</h3><p>${d[1]}</p><div class="acts"><a href="#apply" class="linkbtn" data-pick="${p.id}">${T('قدّم','Apply')}</a><button class="linkbtn" data-inquire="${p.id}" style="color:var(--muted)">${svg('ask')}${T('استفسر','Ask')}</button><span class="sp"></span><button class="linkbtn" data-share="p:${p.id}" aria-label="${T('مشاركة','Share')}" style="color:var(--muted)">${svg('share')}</button></div></article>`}).join('');observe($$('#progGrid [data-r]'))}
+function renderJobs(){const q=jq.trim().toLowerCase();const list=JOBS.filter(j=>(jTab==='all'||j.dep===jTab)&&(!q||(j.ar[0]+j.en[0]).toLowerCase().includes(q)));
+  $('#jobList').innerHTML=list.map((j,i)=>{const d=j[lang],cat=JCATS.find(c=>c[0]===j.dep);return `<button type="button" class="card job" data-job="${j.id}" data-r style="--d:${i*.05}s"><span class="ji">${svg(j.ic)}</span><span><span class="badge">${T(cat[1],cat[2])}</span> ${j.isNew?`<span class="badge new">${T('جديد','New')}</span>`:''}<h3 style="margin-top:6px">${d[0]}</h3><span class="meta"><span>${svg('pin')}${T('[المدينة]','[City]')}</span><span>${svg('clock')}${d[1]}</span></span></span><span class="jgo">${T('التفاصيل','Details')}${`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="${lang==='en'?'transform:scaleX(-1)':''}"><path d="M15 6l-6 6 6 6"/></svg>`}</span></button>`}).join('');
+  $('#jobEmpty').hidden=list.length>0;observe($$('#jobList [data-r]'))}
+function openJob(id){const j=JOBS.find(x=>x.id===id),d=j[lang];
+  $('#jdPanel').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">${T(JCATS.find(c=>c[0]===j.dep)[1],JCATS.find(c=>c[0]===j.dep)[2])}</span><button class="xbtn" data-close aria-label="Close">×</button></div><h2>${d[0]}</h2><div class="meta"><span>${svg('pin')}${T('[المدينة]','[City]')}</span><span>${svg('clock')}${d[1]}</span></div>
+  <h4>${T('عن الدور','About the role')}</h4><p style="color:var(--muted)">${T('ستنضم إلى فريق متعدد التخصصات يعمل على خطة فردية لكل طفل.','You\'ll join a multidisciplinary team working on an individual plan for each child.')}</p>
+  <h4>${T('المسؤوليات','Responsibilities')}</h4><ul>${j.resp.map(r=>`<li>${T(r[0],r[1])}</li>`).join('')}</ul>
+  <h4>${T('المتطلبات','Requirements')}</h4><ul>${j.req.map(r=>`<li>${T(r[0],r[1])}</li>`).join('')}</ul>
+  <div class="foot"><a href="#job-apply" class="btn btn-primary" data-role="${j.id}" style="flex:1">${T('قدّم على الوظيفة','Apply for this role')}</a><button class="btn btn-outline" data-share="j:${j.id}" aria-label="${T('مشاركة','Share')}">${svg('share')}</button></div>`;
+  $('#jobDrawer').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){$('#jobDrawer').classList.remove('open');document.body.style.overflow=''}
+$('#jq').addEventListener('input',e=>{jq=e.target.value;renderJobs()});
+
+/* click delegation */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+  if(t.closest('#progTabs')&&t.dataset.c){pTab=t.dataset.c;$$('#progTabs button').forEach(b=>b.setAttribute('aria-selected',b===t));renderProgs()}
+  if(t.closest('#jobTabs')&&t.dataset.c){jTab=t.dataset.c;$$('#jobTabs button').forEach(b=>b.setAttribute('aria-selected',b===t));renderJobs()}
+  if(t.dataset.job){openJob(t.dataset.job)}
+  if(t.dataset.inquire!==undefined){e.preventDefault();openInquiry(t.dataset.inquire)}
+  if(t.dataset.share){e.preventDefault();doShare(t.dataset.share)}
+  if(t.getAttribute('href')==='#apply'){e.preventDefault();openApply(t.dataset.pick);if(t.closest('#links')){$('#links').classList.remove('open')}return}
+  if(t.dataset.role){pendingRole=t.dataset.role;closeDrawer()}
+  if(t.dataset.close!==undefined)closeModals();
+  if(t.dataset.pgo){e.preventDefault();showPv(t.dataset.pgo);if(t.dataset.rt)$('#r1').value=t.dataset.rt}
+  if(t.matches('.btn')&&!reduce){const r=t.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;t.append(s);setTimeout(()=>s.remove(),600)}
+  if(t.closest('#links')){$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded',false)}
+});
+$('#jobDrawer .bg').onclick=closeDrawer;
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function copy(x){(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast(T('تم نسخ الرابط','Link copied'))).catch(()=>prompt(T('انسخ الرابط:','Copy the link:'),x))}
+function doShare(k){let title=T('أيماليا للتعليم والتأهيل','Aymalia Education & Rehabilitation'),text=T('تعليم خاص وتأهيل بخطة فردية لكل طفل.','Special education and rehabilitation with an individual plan for every child.'),url=CONFIG.site+'#home';
+  if(k.startsWith('p:')){const p=P.find(x=>x.id===k.slice(2));title=T(p.ar[0],p.en[0])+' · '+T('أيماليا','Aymalia');text=T(p.ar[1],p.en[1]);url=CONFIG.site+'#programs'}
+  if(k.startsWith('j:')||k==='careers'){const j=JOBS.find(x=>x.id===k.slice(2));title=j?T('وظيفة في أيماليا: ','Job at Aymalia: ')+T(j.ar[0],j.en[0]):T('انضم لفريق أيماليا','Join the Aymalia team');text=T('نبحث عن كفاءات في التربية الخاصة والتأهيل.','We\'re hiring in special education and rehabilitation.');url=CONFIG.site+'#careers'}
+  if(navigator.share)navigator.share({title,text,url}).catch(()=>{});else copy(url)}
+function openInquiry(id){document.body.style.overflow='hidden';const p=P.find(x=>x.id===id);$('#inqSub').textContent=p?T('بخصوص: ','About: ')+T(p.ar[0],p.en[0]):T('نرد خلال يوم عمل.','We reply within one working day.');$('#inqModal').classList.add('open');setTimeout(()=>$('#q1').focus(),60)}
+
+/* validation */
+function validate(scope){let ok=true;scope.querySelectorAll('[required]').forEach(inp=>{if(inp.closest('[hidden]'))return;const f=inp.closest('.f');let v=inp.type==='checkbox'?inp.checked:inp.value.trim()!=='';if(v&&inp.type==='tel')v=/^[+\d][\d\s-]{6,}$/.test(inp.value.trim());if(v&&inp.type==='email')v=/^\S+@\S+\.\S+$/.test(inp.value);if(f){f.classList.remove('bad');void f.offsetWidth;f.classList.toggle('bad',!v)}if(!v&&ok){inp.focus({preventScroll:false});ok=false}});return ok}
+document.addEventListener('input',e=>{const f=e.target.closest('.f.bad');if(f)f.classList.remove('bad')});
+const ref=p=>p+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+$('#qForm').onsubmit=e=>{e.preventDefault();if(!validate(e.target))return;$('#inqModal').classList.remove('open');e.target.reset();toast(T('وصلنا استفسارك، سنتواصل معك قريبًا','Got it, we\'ll be in touch soon'))};
+
+/* wizard */
+let ws=1,pendingProg='',pendingRole='';const wsteps=$$('#applyForm .wstep');
+function openApply(prog){const m=$('#applyModal');if(!$('#applyOk').hidden){$('#applyForm').reset();$$('#optProgs input').forEach(i=>i.checked=false);ws=1;$('#applyOk').hidden=true;$('#wnav').hidden=false;updateWizard()}
+  if(prog){const c=$(`#optProgs input[value="${prog}"]`);if(c)c.checked=true}
+  m.classList.add('open');document.body.style.overflow='hidden';toggleBot(false);setTimeout(()=>{const f=m.querySelector('.wstep.on input,.wstep.on select');f&&f.focus({preventScroll:true})},80)}
+function closeModals(){$$('.modal').forEach(m=>m.classList.remove('open'));closeDrawer();$('#notifPanel')?.classList.remove('open');document.body.style.overflow=''}
+function updateWizard(){wsteps.forEach(s=>s.classList.toggle('on',+s.dataset.s===ws));$$('#wsteps li').forEach((li,i)=>{li.classList.toggle('cur',i+1===ws);li.classList.toggle('done',i+1<ws)});$('#wbar').style.width=ws*25+'%';$('#wcount').textContent=T(`الخطوة ${ws} من 4`,`Step ${ws} of 4`);$('#wback').style.visibility=ws>1?'visible':'hidden';$('#wnext').textContent=ws===4?T('أرسل الطلب','Submit'):T('التالي','Next');if(ws===4)buildSummary()}
+function buildSummary(){const f=$('#applyForm'),v=n=>f.querySelector(`[name="${n}"]`)?.value||'—';const progs=$$('#optProgs input:checked').map(c=>{const p=P.find(x=>x.id===c.value);return p?T(p.ar[0],p.en[0]):T('لست متأكدًا','Not sure')}).join(T('، ',', '))||'—';
+  $('#sumList').innerHTML=[[T('الطفل','Child'),v('cname')],[T('تاريخ الميلاد','Date of birth'),v('dob')],[T('الدعم','Support'),progs],[T('ولي الأمر','Parent'),v('pname')],[T('الجوال','Mobile'),v('phone')],[T('الفرع','Branch'),f.querySelector('[name=branch]').selectedOptions[0].textContent]].map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}
+$('#wnext').onclick=()=>{if(!validate(wsteps[ws-1]))return;if(ws<4){ws++;updateWizard();$('#applyModal .apbody').scrollTop=0;return}
+  $('#wnav').hidden=true;wsteps.forEach(s=>s.classList.remove('on'));$('#applyOk').hidden=false;$('#applyRef').textContent=ref('AYM');$('#applyModal .apbody').scrollTop=0;$$('#wsteps li').forEach(li=>{li.classList.remove('cur');li.classList.add('done')});$('#wbar').style.width='100%'};
+$('#wback').onclick=()=>{if(ws>1){ws--;updateWizard()}};
+$$('.drop input').forEach(inp=>inp.addEventListener('change',()=>{const n=inp.files.length;inp.closest('.drop').querySelector('.dn').textContent=n?(n===1?inp.files[0].name:T(`${n} ملفات`,`${n} files`)):'';if(inp.id==='jcv')$('#cvErr').style.display='none'}));
+
+/* booking */
+let bDay=null,bSlot=null;const SL=['09:00','10:00','11:00','12:00','13:00','15:00','16:00','17:00'];
+function renderDays(){const out=[],d=new Date();d.setHours(0,0,0,0);for(let i=1;out.length<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const off=x.getDay()===5||x.getDay()===6,key=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');const loc=lang==='ar'?'ar-u-nu-latn':'en';out.push(`<button type="button" ${off?'disabled':''} aria-pressed="${bDay===key}" data-d="${key}"><small>${x.toLocaleDateString(loc,{weekday:'short'})}</small>${x.getDate()}<small>${x.toLocaleDateString(loc,{month:'short'})}</small></button>`)}$('#days').innerHTML=out.join('')}
+function renderSlots(){$('#slots').innerHTML=SL.map((s,i)=>`<button type="button" aria-pressed="${bSlot===s}" data-t="${s}" ${bDay&&((+bDay.slice(-2)+i)%5===0)?'disabled':''}>${s}</button>`).join('')}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bDay=b.dataset.d;bSlot=null;renderDays();renderSlots();$('#slotErr').style.display='none'};
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bSlot=b.dataset.t;renderSlots();$('#slotErr').style.display='none'};
+$('#bookForm').onsubmit=e=>{e.preventDefault();const ok=bDay&&bSlot;$('#slotErr').style.display=ok?'none':'block';if(!validate($('#bookBody'))||!ok){if(!ok)$('#days').scrollIntoView({block:'center'});return}
+  const dt=new Date(bDay+'T00:00');$('#bookTxt').textContent=T('موعدك ','Your session is on ')+dt.toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en',{weekday:'long',day:'numeric',month:'long'})+T(' الساعة ',' at ')+bSlot+'.';$('#bookRef').textContent=ref('ASM');$('#bookBody').hidden=true;$('#bookOk').hidden=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+$('#calBtn').onclick=()=>{if(!bDay)return;const s=bDay.replace(/-/g,'')+'T'+bSlot.replace(':','')+'00',h=String(+bSlot.slice(0,2)+1).padStart(2,'0'),en=bDay.replace(/-/g,'')+'T'+h+bSlot.slice(3)+'00';window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T('تقييم - أيماليا','Assessment - Aymalia'))+'&dates='+s+'/'+en,'_blank','noopener')};
+
+/* job apply */
+function jaTitle(){const j=JOBS.find(x=>x.id===$('#jRole').value);$('#jaTitle').textContent=j?T('التقديم: ','Apply: ')+T(j.ar[0],j.en[0]):T('انضم لقائمة المواهب','Join our talent pool')}
+$('#jRole').onchange=()=>{pendingRole=$('#jRole').value;jaTitle()};
+$('#jobForm').onsubmit=e=>{e.preventDefault();const cv=$('#jcv').files.length>0;$('#cvErr').style.display=cv?'none':'block';if(!validate($('#jobBody'))||!cv)return;$('#jobRef').textContent=ref('HR');$('#jobBody').hidden=true;$('#jobOk').hidden=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+
+/* ===== portal ===== */
+let lgMode='mobile';
+function renderLoginTxt(){$('#lgLbl').textContent=lgMode==='mobile'?T('رقم الجوال','Mobile number'):T('رقم الهوية','ID number');$('#lgIn').placeholder=lgMode==='mobile'?'05xxxxxxxx':'1xxxxxxxxx'}
+$$('.seg button').forEach(b=>b.onclick=()=>{lgMode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLoginTxt();$('#lgIn').focus()});
+let rt=0,rtH;function startResend(){rt=30;clearInterval(rtH);const tick=()=>{$('#resend').textContent=rt>0?T(`إعادة الإرسال بعد ${rt}ث`,`Resend in ${rt}s`):T('إعادة الإرسال','Resend');$('#resend').disabled=rt>0;rt--;if(rt<-1)clearInterval(rtH)};tick();rtH=setInterval(tick,1000)}
+$('#resend').onclick=()=>{toast(T('تم إرسال رمز جديد','New code sent'));startResend()};
+$('#lgForm').onsubmit=e=>{e.preventDefault();const v=$('#lgIn').value.replace(/\s/g,''),f=$('#lgIn').closest('.f');const ok=/^\d{9,10}$/.test(v);f.classList.toggle('bad',!ok);if(!ok)return;
+  $('#lg1').hidden=true;$('#lg2').hidden=false;$('#lgSent').textContent=T('أرسلنا رمزًا من 4 أرقام إلى ','We sent a 4-digit code to ')+'••••'+v.slice(-3);startResend();setTimeout(()=>$$('.otp input')[0].focus(),50)};
+$('#lgBack').onclick=()=>{$('#lg2').hidden=true;$('#lg1').hidden=false};
+const otp=$$('.otp input');otp.forEach((inp,i)=>{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,1);if(inp.value&&otp[i+1])otp[i+1].focus();if(otp.every(x=>x.value))$('#otpForm').requestSubmit()});inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&otp[i-1])otp[i-1].focus()});inp.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(d.length){e.preventDefault();d.split('').forEach((c,j)=>otp[j]&&(otp[j].value=c));otp[Math.min(d.length,3)].focus();if(d.length===4)$('#otpForm').requestSubmit()}})});
+$('#otpForm').onsubmit=e=>{e.preventDefault();const code=otp.map(x=>x.value).join('');if(code!=='1234'){$('#otpErr').style.display='block';otp.forEach(x=>x.value='');otp[0].focus();return}$('#otpErr').style.display='none';logged=true;store.set('aym-portal','1');enterPortal()};
+$('#logout').onclick=()=>{logged=false;store.set('aym-portal','');$('#pApp').hidden=true;$('#pLogin').hidden=false;$('#lg2').hidden=true;$('#lg1').hidden=false;otp.forEach(x=>x.value='');document.body.classList.remove('in-portal')};
+function enterPortal(){$('#pLogin').hidden=true;$('#pApp').hidden=false;document.body.classList.add('in-portal');renderPortal();scrollTo(0,0)}
+function showPv(v){pv=v;$$('.pview').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('#pnav button,#ptabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));const n=PNAV.find(x=>x[0]===v);$('#pTitle').textContent=v==='overview'?T('أهلًا بك 👋','Welcome back 👋'):T(n[2],n[3]);$('#pSub').textContent=T(KIDS[kid].name[0],KIDS[kid].name[1])+' · '+T(...KIDS[kid].prog);
+  if(v==='overview'||v==='plan')requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.goal .pb i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  if(v==='messages')$('#chatBd').scrollTop=1e6;if(innerWidth<900)scrollTo({top:0,behavior:'auto'})}
+const goalHTML=g=>`<div class="goal"><div class="t">${T(g[0],g[1])}<span>${g[2]}%</span></div><div class="pb"><i style="--c:${g[3]}" data-w="${g[2]}"></i></div><small>${T(...g[4])}</small></div>`;
+const sessHTML=s=>`<div class="sess" style="--c:${s[3]}"><span class="tm">${s[0]}</span><span class="bar2"></span><span><b>${T(...s[1])}</b><small>${T(...s[2])}</small></span></div>`;
+function renderPortal(){const k=KIDS[kid];
+  $('#kids').innerHTML=KIDS.map((x,i)=>`<button class="kid" aria-pressed="${i===kid}" data-kid="${i}"><span class="av" style="background:${x.c}">${T(x.name[0],x.name[1])[0]}</span><span><b>${T(...x.name)}</b><small>${x.age} ${T('سنوات','yrs')}</small></span></button>`).join('');
+  const unread=unreadTh.size;
+  const nav=PNAV.map(n=>`<li><button data-v="${n[0]}" aria-current="${n[0]===pv}">${svg(n[1])}<span>${T(n[2],n[3])}</span>${n[0]==='messages'&&unread?`<span class="cnt">${unread}</span>`:''}</button></li>`).join('');$('#pnav').innerHTML=nav;
+  $('#ptabs').innerHTML=PNAV.map(n=>`<button data-v="${n[0]}" aria-current="${n[0]===pv}">${svg(n[1])}<span>${T(n[2],n[3])}</span></button>`).join('');
+  const avg=Math.round(k.goals.reduce((a,g)=>a+g[2],0)/k.goals.length),att=k.att,ap=Math.round(att.p/(att.p+att.l+att.a)*100);
+  $('#kpis').innerHTML=[[T('تقدّم الخطة','Plan progress'),avg+'%',T('↑ 6% هذا الشهر','↑ 6% this month')],[T('الحضور','Attendance'),ap+'%',T('هذا الشهر','This month')],[T('جلسات الأسبوع','Sessions this week'),k.sess.length*4,T('مجدولة','Scheduled')],[T('المستحق','Amount due'),'12,500',T('ريال · قبل 30 ديسمبر','SAR · by Dec 30')]].map((x,i)=>`<div class="card kpi" role="button" tabindex="0" data-pgo="${['plan','attendance','schedule','fees'][i]}" data-r style="--d:${i*.06}s"><small>${x[0]}</small><b>${x[1]}</b><span class="tr">${x[2]}</span></div>`).join('');
+  $('#ovGoals').innerHTML=k.goals.slice(0,3).map(goalHTML).join('');$('#planGoals').innerHTML=k.goals.map(goalHTML).join('');
+  $('#ovSess').innerHTML=k.sess.map(sessHTML).join('');
+  $('#scardWrap').innerHTML=`<div class="scard"><svg class="deco" viewBox="-160 -160 320 320" aria-hidden="true">${SYM}</svg><div class="top"><span class="av" style="background:${k.c}">${T(...k.name)[0]}</span><div><small>${T('بطاقة الطالب','Student card')}</small><h3>${T(...k.name)}</h3></div></div><dl><div><dt>${T('الرقم','ID')}</dt><dd dir="ltr">${k.sid}</dd></div><div><dt>${T('العمر','Age')}</dt><dd>${k.age} ${T('سنوات','yrs')}</dd></div><div><dt>${T('البرنامج','Program')}</dt><dd>${T(...k.prog)}</dd></div><div><dt>${T('الفرع','Branch')}</dt><dd>${T('[الفرع 1]','[Branch 1]')}</dd></div></dl></div>`;
+  $('#ovNews').innerHTML=threads.slice(0,3).map(t=>`<div class="sess click" role="button" tabindex="0" data-thgo="${t.id}" style="--c:${t.c}"><span class="bar2"></span><span><b>${T(...t.who)}</b><small>${esc(T(...t.m[t.m.length-1][1]))}</small></span></div>`).join('');
+  $('#team').innerHTML=[['أ. ريم','Ms. Reem','أخصائية نطق','Speech therapist','#3FAE9B',1],['أ. نورة','Ms. Noura','معلمة تربية خاصة','Special ed teacher','#2F6E9E',4],['أ. خالد','Mr. Khaled','علاج وظيفي','Occupational therapist','#D18F2A',3]].map(m=>`<div class="sess click" role="button" tabindex="0" data-thgo="${m[5]}" style="--c:${m[4]}"><span class="av" style="background:${m[4]};width:36px;height:36px;font-size:14px">${T(m[0],m[1]).replace(/^(أ\. |Ms\. |Mr\. )/,'')[0]}</span><span><b>${T(m[0],m[1])}</b><small>${T(m[2],m[3])}</small></span></div>`).join('');
+  const dn=[['الأحد','Sun'],['الإثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu']];
+  $('#week').innerHTML=dn.map((d,i)=>`<div class="day"><h4>${T(...d)}</h4>${k.sess.filter((s,j)=>(i+j)%2===0||i===2).map(sessHTML).join('')||`<p class="note" style="text-align:center">—</p>`}</div>`).join('');
+  const now=new Date(),cd=new Date(now.getFullYear(),now.getMonth()+calOff,1),y=cd.getFullYear(),m=cd.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('#calNext').disabled=calOff>=0;
+  $('#calT').textContent=cd.toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en',{month:'long',year:'numeric'});
+  let cal=dn.concat([['الجمعة','Fri'],['السبت','Sat']]).map(d=>`<div class="h">${T(...d).slice(0,lang==='ar'?3:3)}</div>`).join('')+Array(first).fill('<div></div>').join('');
+  for(let d=1;d<=days;d++){const wd=new Date(y,m,d).getDay(),off=wd===5||wd===6,fut=calOff===0&&d>now.getDate();let c=off||fut?'o':(d%11===0?'a':d%7===3?'l':'p');cal+=`<div class="c ${c}" ${c!=='o'?`data-day="${d}" data-st="${c}"`:''}>${d}</div>`}
+  $('#cal').innerHTML=cal;
+  $('#attSum').innerHTML=[[T('حاضر','Present'),att.p,'var(--teal)'],[T('متأخر','Late'),att.l,'#D18F2A'],[T('غائب','Absent'),att.a,'#C0392B']].map(r=>`<div class="goal"><div class="t">${r[0]}<span>${r[1]} ${T('يوم','days')}</span></div><div class="pb"><i style="--c:${r[2]};width:${Math.round(r[1]/(att.p+att.l+att.a)*100)}%"></i></div></div>`).join('');
+  $('#reports').innerHTML=[['تقرير التقدّم الشهري - نوفمبر','Monthly progress report - November','2026-12-01'],['الخطة الفردية المحدّثة','Updated individual plan','2026-10-15'],['تقرير التقييم الأولي','Initial assessment report','2026-09-05']].map(r=>`<div class="rep"><span class="i">${svg('file')}</span><div><b>${T(r[0],r[1])}</b><small dir="ltr">${r[2]} · PDF</small></div><button class="btn btn-outline btn-sm" data-doc="rep" data-title="${esc(T(r[0],r[1]))}" data-date="${r[2]}">${T('عرض','View')}</button></div>`).join('');
+  $('#threads').innerHTML=threads.map(t=>`<button class="thread" aria-pressed="${t.id===thread}" data-th="${t.id}"><span class="av" style="background:${t.c};width:38px;height:38px;font-size:14px">${T(...t.who)[0]==='أ'?T(...t.who)[3]:T(...t.who)[0]}</span><span style="min-width:0"><b>${T(...t.who)}</b><small>${esc(T(...t.m[t.m.length-1][1]))}</small></span></button>`).join('');renderChat();
+  $('#feeK').innerHTML=[[T('المستحق','Due'),'12,500',T('ريال','SAR')],[T('متأخر','Overdue'),'1,800',T('ريال','SAR')],[T('المدفوع هذا العام','Paid this year'),'12,500',T('ريال','SAR')]].map(x=>`<div class="card kpi"><small>${x[0]}</small><b>${x[1]}</b><span class="tr">${x[2]}</span></div>`).join('');
+  $('#inv').innerHTML=`<thead><tr><th>${T('الفاتورة','Invoice')}</th><th>${T('الوصف','Description')}</th><th>${T('الاستحقاق','Due')}</th><th>${T('المبلغ','Amount')}</th><th>${T('الحالة','Status')}</th><th></th></tr></thead><tbody>`+INV.map(r=>`<tr><td dir="ltr" style="font-family:Montserrat;font-weight:700">${r[0]}</td><td>${T(...r[1])}</td><td dir="ltr">${r[4]}</td><td style="font-family:Montserrat;font-weight:700">${r[2]}</td><td><span class="st ${r[3]}">${r[3]==='paid'?T('مدفوعة','Paid'):r[3]==='due'?T('مستحقة','Due'):T('متأخرة','Overdue')}</span></td><td>${r[3]==='paid'?`<button class="linkbtn" data-doc="receipt" data-inv="${r[0]}">${T('الإيصال','Receipt')}</button>`:`<button class="btn btn-primary btn-sm" data-pay="${r[0]}">${T('ادفع','Pay')}</button>`}</td></tr>`).join('')+'</tbody>';
+  $('#reqList').innerHTML=myReqs.map(r=>`<div class="rep"><span class="i">${svg('inbox')}</span><div><b>${T(...r[0])}</b><small dir="ltr">${r[1]}</small></div><span class="st due">${T(...r[2])}</span></div>`).join('');
+  $('#pickups').innerHTML=pickups.map((p,i)=>`<div class="pick"><span><b>${esc(T(p[0],p[1]))}</b> <small dir="ltr" style="color:var(--muted)">${esc(p[2])}</small></span><button class="linkbtn" data-rmpick="${i}" style="color:#C0392B">${T('حذف','Remove')}</button></div>`).join('')||`<p class="note">—</p>`;
+  $('#pfLang').textContent=lang==='ar'?'English':'العربية';$('#pfTheme').textContent=root.dataset.theme==='dark'?T('الوضع الفاتح','Light mode'):T('الوضع الداكن','Dark mode');
+  renderNotifs();showPv(pv);observe($$('#pApp [data-r]:not(.in)'));
+}
+function renderNotifs(){$('#notifList').innerHTML=NOTIFS.map(n=>`<button class="ni ${n.u?'unread':''}" data-nid="${n.id}"><span class="i" style="background:${n.c}">${svg(n.ic)}</span><span><b>${T(...n.t)}</b><small>${T(...n.w)}</small></span></button>`).join('');$('#bellDot').hidden=!NOTIFS.some(n=>n.u)}
+function openDoc(kind,b){const k=KIDS[kid];let title='',body='';const head=`<div class="ph"><div style="display:flex;gap:10px;align-items:center"><svg viewBox="-150 -150 300 300">${SYM}</svg><span><b>${T('أيماليا','Aymalia')}</b><br><small style="color:var(--muted)">${T('للتعليم والتأهيل','Education & Rehabilitation')}</small></span></div><small dir="ltr" style="color:var(--muted)">${ref('DOC')}</small></div>`;
+  const info=`<dl><div><dt>${T('الطالب','Student')}</dt><dd>${T(...k.name)}</dd></div><div><dt>${T('الرقم','ID')}</dt><dd dir="ltr">${k.sid}</dd></div><div><dt>${T('البرنامج','Program')}</dt><dd>${T(...k.prog)}</dd></div></dl>`;
+  if(kind==='rep'){title=b.dataset.title;body=head+`<h2 style="font-size:1.3rem;margin-bottom:6px">${esc(title)}</h2><p style="margin-bottom:14px" dir="ltr">${b.dataset.date}</p>`+info+`<h4>${T('ملخص','Summary')}</h4><p>${T('أظهر الطالب تقدمًا ملحوظًا هذا الشهر في معظم أهداف الخطة، مع مشاركة أفضل في الأنشطة الجماعية.','The student showed clear progress this month across most plan goals, with better participation in group activities.')}</p><h4>${T('الأهداف','Goals')}</h4>`+k.goals.map(goalHTML).join('')+`<h4>${T('توصيات للأسرة','Recommendations for the family')}</h4><p>${T('الاستمرار في الأنشطة المنزلية المرسلة عبر الرسائل، 10 دقائق يوميًا.','Keep up the home activities shared in messages, 10 minutes a day.')}</p><p style="margin-top:18px">${T('معدّ التقرير: فريق الرعاية','Prepared by: care team')}</p>`}
+  if(kind==='receipt'){const r=INV.find(x=>x[0]===b.dataset.inv);title=T('إيصال سداد ','Payment receipt ')+r[0];body=head+`<h2 style="font-size:1.3rem;margin-bottom:14px">${title}</h2>`+info+`<table class="tb small"><tr><th>${T('الوصف','Description')}</th><th>${T('المبلغ','Amount')}</th></tr><tr><td>${T(...r[1])}</td><td dir="ltr">${r[2]} SAR</td></tr><tr><td><b>${T('الإجمالي المدفوع','Total paid')}</b></td><td dir="ltr"><b>${r[2]} SAR</b></td></tr></table><p style="margin-top:14px">${T('الحالة: مدفوعة','Status: Paid')} · <span dir="ltr">${new Date().toISOString().slice(0,10)}</span></p>`}
+  if(kind==='statement'){title=T('كشف الحساب','Account statement');body=head+`<h2 style="font-size:1.3rem;margin-bottom:14px">${title}</h2>`+info+`<table class="tb small"><tr><th>${T('الفاتورة','Invoice')}</th><th>${T('الوصف','Description')}</th><th>${T('المبلغ','Amount')}</th><th>${T('الحالة','Status')}</th></tr>`+INV.map(r=>`<tr><td dir="ltr">${r[0]}</td><td>${T(...r[1])}</td><td dir="ltr">${r[2]}</td><td><span class="st ${r[3]}">${r[3]==='paid'?T('مدفوعة','Paid'):r[3]==='due'?T('مستحقة','Due'):T('متأخرة','Overdue')}</span></td></tr>`).join('')+`</table>`}
+  $('#docT').textContent=title;$('#docBody').innerHTML=body;$('#docModal').classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#docBody .goal .pb i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+function renderChat(){const t=threads.find(x=>x.id===thread);$('#chatHd').innerHTML=`<span class="av" style="background:${t.c};width:32px;height:32px;font-size:13px">•</span>${T(...t.who)}`;$('#chatBd').innerHTML=t.m.map(m=>`<div class="bub ${m[0]}">${esc(T(...m[1]))}<time>${m[2]}</time></div>`).join('');$('#chatBd').scrollTop=1e6}
+document.addEventListener('click',e=>{if(!e.target.closest('#notifPanel,#bell'))$('#notifPanel')?.classList.remove('open');
+  const g=e.target.closest('[data-thgo]');if(g){thread=+g.dataset.thgo;showPv('messages');unreadTh.delete(thread);renderPortal();return}
+  const cd=e.target.closest('[data-day]');if(cd){const st={p:['حاضر','Present'],l:['متأخر 15 دقيقة','Late 15 min'],a:['غائب','Absent']}[cd.dataset.st];toast(`${cd.dataset.day} · ${T(...st)}`);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.kid!==undefined){kid=+b.dataset.kid;renderPortal()}
+  if(b.dataset.v&&(b.closest('#pnav')||b.closest('#ptabs')))showPv(b.dataset.v);
+  if(b.dataset.th){thread=+b.dataset.th;$$('.thread').forEach(x=>x.setAttribute('aria-pressed',x===b));if(unreadTh.delete(thread))renderPortal();else renderChat()}
+  if(b.dataset.pay)openPay(b.dataset.pay);
+  if(b.dataset.doc)openDoc(b.dataset.doc,b);
+  if(b.id==='bell'){const o=$('#notifPanel').classList.toggle('open');b.setAttribute('aria-expanded',o)}
+  if(b.id==='markAll'){NOTIFS.forEach(n=>n.u=0);renderNotifs()}
+  if(b.dataset.nid){const n=NOTIFS.find(x=>x.id==b.dataset.nid);n.u=0;renderNotifs();$('#notifPanel').classList.remove('open');showPv(n.go)}
+  if(b.id==='calPrev'){calOff--;renderPortal()}if(b.id==='calNext'&&calOff<0){calOff++;renderPortal()}
+  if(b.id==='pfLang')setLang(lang==='ar'?'en':'ar',true);
+  if(b.id==='pfTheme'){setTheme(root.dataset.theme==='dark'?'light':'dark');renderPortal()}
+  if(b.id==='addPick'){const nm=prompt(T('اسم الشخص:','Name:'));if(nm){const ph=prompt(T('رقم الجوال:','Mobile:'))||'';pickups.push([nm,nm,ph]);renderPortal();toast(T('تمت الإضافة','Added'))}}
+  if(b.dataset.rmpick){pickups.splice(+b.dataset.rmpick,1);renderPortal()}
+  if(b.id==='docPrint')window.print();
+});
+document.addEventListener('click',e=>{const k=e.target.closest('.kpi[data-pgo]');if(k)showPv(k.dataset.pgo)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][tabindex]')){e.preventDefault();e.target.click()}});
+$('#profF').onsubmit=e=>{e.preventDefault();if(validate(e.target))toast(T('تم حفظ التغييرات','Changes saved'))};
+$('#upF').onsubmit=e=>{e.preventDefault();const f=$('#upFile').files[0];if(!f){toast(T('اختر ملفًا أولًا','Choose a file first'));return}toast(T('تم رفع المستند وإبلاغ الفريق','Document uploaded and the team notified'));e.target.reset();e.target.querySelector('.dn').textContent=''};
+$$('[data-pref]').forEach(c=>c.onchange=()=>toast(c.checked?T('تم التفعيل','Turned on'):T('تم الإيقاف','Turned off')));
+$('#chatF').onsubmit=e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;const t=threads.find(x=>x.id===thread);const tm=new Date().toTimeString().slice(0,5);t.m.push(['me',[v,v],tm]);$('#chatIn').value='';renderChat();
+  setTimeout(()=>{t.m.push(['them',['شكرًا لرسالتك، سنرد عليك قريبًا.','Thanks for your message, we\'ll reply soon.'],tm]);renderChat()},reduce?0:900)};
+$('#reqF').onsubmit=e=>{e.preventDefault();if(!validate(e.target))return;const r=REQT.find(x=>x[0]===$('#r1').value);myReqs.unshift([[r[1],r[2]],new Date().toISOString().slice(0,10),['جديد','New']]);e.target.reset();renderPortal();toast(T('تم إرسال طلبك','Request sent'))};
+let payInv='',pm='mada';
+function openPay(id){payInv=id;const r=INV.find(x=>x[0]===id);$('#payFor').textContent=id+' · '+T(...r[1]);$('#payBtn').textContent=T('ادفع ','Pay ')+r[2]+T(' ريال',' SAR');$('#payBody').hidden=false;$('#payOk').hidden=true;$('#payF').reset();renderPm();$('#payModal').classList.add('open')}
+function renderPm(){$('#pms').innerHTML=[['mada','mada'],['visa','VISA · MC'],['apple','Apple Pay'],['sadad','SADAD']].map(m=>`<button type="button" class="pm" aria-pressed="${pm===m[0]}" data-pm="${m[0]}">${m[1]}</button>`).join('');$('#cardFields').hidden=!(pm==='mada'||pm==='visa');$('#sadadNote').hidden=pm!=='sadad'}
+$('#pms').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;pm=b.dataset.pm;renderPm()};
+$('#payF').onsubmit=e=>{e.preventDefault();if(!$('#cardFields').hidden&&!validate($('#cardFields')))return;const b=$('#payBtn');b.disabled=true;b.textContent=T('جارٍ المعالجة…','Processing…');
+  setTimeout(()=>{b.disabled=false;const r=INV.find(x=>x[0]===payInv);r[3]='paid';$('#payBody').hidden=true;$('#payOk').hidden=false;$('#payRef').textContent=ref('PAY');renderPortal()},reduce?0:1100)};
+$('#p1').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()});
+$('#p2').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v});
+
+/* router */
+const PAGES=['assessment','careers','job-apply','portal'];
+function route(){let h=location.hash.slice(1)||'home';if(h==='apply'){const back=$('.page.active')?.dataset.page||'home';history.replaceState(null,'','#'+back);openApply();h=back}let pg=PAGES.includes(h)?h:'home';if(h==='roles')pg='careers';
+  const prev=$('.page.active')?.dataset.page;
+  if(prev!==pg){$$('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===pg))}
+  if(pg==='job-apply'){$('#jRole').value=pendingRole||'pool';jaTitle()}
+  if(pg==='portal'&&logged)enterPortal();
+  document.body.classList.toggle('in-portal',pg==='portal'&&logged);
+  $('#footer').hidden=pg==='portal';
+  $('#fapply').classList.toggle('hide',pg==='portal'||pg==='job-apply');
+  if(prev!==pg)scrollTo(0,0);
+  const target=document.getElementById(h);if(target&&!PAGES.includes(h))requestAnimationFrame(()=>target.scrollIntoView({behavior:reduce||prev!==pg?'auto':'smooth'}));
+  $$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(pg==='careers'&&a.getAttribute('href')==='#careers')));
+  observe($$('.page.active [data-r]:not(.in)'));onScroll()}
+addEventListener('hashchange',route);
+
+/* scroll fx */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+function observe(l){l.forEach(el=>reduce?el.classList.add('in'):io.observe(el))}
+const steps=$$('.step');
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${h>0?y/h:0})`;$('#nav').classList.toggle('scrolled',y>10);
+  const jr=$('#jr');if(!jr||!jr.offsetParent)return;const r=jr.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.75-r.top)/(r.height+innerHeight*.2),0),1);$('#jline').style.setProperty('--p',p);jr.style.setProperty('--p',p);$('#jline').style.transform=`scaleX(${p})`;steps.forEach((s,i)=>s.classList.toggle('lit',p>i/5+.02))}
+let tk=0;addEventListener('scroll',()=>{if(!tk){requestAnimationFrame(()=>{onScroll();tk=0});tk=1}},{passive:true});
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+
+/* assistant */
+const K=[
+ {id:'apply',c:['التقديم','Applying'],k:['تقديم','سجل','تسجيل','قبول','apply','register','admission'],a:()=>T('التقديم يستغرق نحو 5 دقائق، ثم نتصل بك لحجز تقييم مجاني.','Applying takes about 5 minutes, then we call you to book a free assessment.'),l:[[T('قدّم الآن','Apply now'),'#apply']]},
+ {id:'assess',c:['التقييم المجاني','Free assessment'],k:['تقييم','تشخيص','موعد','assess','diagnos','appointment'],a:()=>T('التقييم مجاني، نحو 45 دقيقة، حضوريًا أو عن بُعد.','The assessment is free, about 45 minutes, in person or online.'),l:[[T('احجز','Book'),'#assessment']]},
+ {id:'portal',c:['بوابة الأولياء','Parent portal'],k:['بوابة','دخول','حساب','رسوم','دفع','portal','login','account','pay','fee'],a:()=>T('من البوابة تتابع خطة طفلك وجلساته وحضوره وتقاريره، وتدفع الرسوم.','In the portal you follow your child\'s plan, sessions, attendance and reports, and pay fees.'),l:[[T('افتح البوابة','Open portal'),'#portal']]},
+ {id:'progs',c:['البرامج','Programs'],k:['برنامج','نطق','وظيفي','سلوك','program','speech','therapy'],a:()=>T('نقدم التدخل المبكر، التعليم الدامج، النطق، العلاج الوظيفي، تعديل السلوك، والمزيد.','Early intervention, inclusive education, speech, OT, behavior therapy and more.'),l:[[T('البرامج','Programs'),'#programs']]},
+ {id:'jobs',c:['الوظائف','Careers'],k:['وظيفة','وظائف','توظيف','job','career','hiring'],a:()=>T('نرحب بالكفاءات! تصفح الوظائف المتاحة.','We\'re hiring! Browse open roles.'),l:[[T('الوظائف','Careers'),'#careers']]},
+ {id:'human',c:['موظف','Talk to us'],k:['موظف','اتصال','رقم','تواصل','human','call','phone','contact'],a:()=>T('اترك رقمك ونتصل بك.','Leave your number and we\'ll call you.'),l:[[T('اطلب اتصالًا','Request a call'),'inq']]},
+ {id:'hi',k:['مرحب','السلام','اهلا','hello','hi'],a:()=>T('أهلًا! كيف أساعدك؟','Hi! How can I help?')}];
+const norm=s=>s.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');let botOpen=false,botStarted=false;
+function addMsg(t,w,l){const m=document.createElement('div');m.className='msg '+w;m.textContent=t;if(l){const d=document.createElement('div');d.className='acts';l.forEach(([x,h])=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(h==='inq')openInquiry('');else if(h==='#apply'){openApply()}else{location.hash=h;if(innerWidth<700)toggleBot(false)}};d.append(b)});m.append(d)}$('#botBody').append(m);$('#botBody').scrollTop=1e6}
+function answer(it){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('#botBody').append(ty);$('#botBody').scrollTop=1e6;setTimeout(()=>{ty.remove();if(it)addMsg(it.a(),'b',it.l);else addMsg(T('لم أفهم تمامًا، اختر موضوعًا أو اطلب اتصالًا.','I didn\'t quite get that. Pick a topic or request a call.'),'b',[[T('اطلب اتصالًا','Request a call'),'inq']])},reduce?0:650)}
+function renderBot(){$('#botChips').innerHTML=K.filter(x=>x.c).map(x=>`<button type="button" data-k="${x.id}">${T(...x.c)}</button>`).join('');if(botStarted){$('#botBody').innerHTML='';greet()}}
+function greet(){addMsg(T('أهلًا بك في أيماليا! أسألني عن التقديم أو التقييم أو البوابة أو الوظائف.','Welcome to Aymalia! Ask me about applying, assessments, the portal or careers.'),'b')}
+function toggleBot(v){botOpen=v??!botOpen;$('#bot').classList.toggle('open',botOpen);$('#fab').setAttribute('aria-expanded',botOpen);if(botOpen&&!botStarted){botStarted=true;greet()}}
+$('#fab').onclick=()=>toggleBot();$('#botX').onclick=()=>toggleBot(false);
+$('#botChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;addMsg(b.textContent,'u');answer(K.find(x=>x.id===b.dataset.k))};
+$('#botForm').onsubmit=e=>{e.preventDefault();const q=$('#botIn').value.trim();if(!q)return;$('#botIn').value='';addMsg(q,'u');const n=norm(q);let best=null,sc=0;K.forEach(it=>{const s=it.k.filter(k=>n.includes(norm(k))).length;if(s>sc){sc=s;best=it}});answer(best)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){toggleBot(false);closeModals()}});
+
+const SYM=`<path d="M-12.73,-132.94 Q0.00,-145.66 12.73,-132.94 L57.98,-87.68 Q70.71,-74.95 57.98,-62.23 L12.73,-16.97 Q0.00,-4.24 -12.73,-16.97 L-57.98,-62.23 Q-70.71,-74.95 -57.98,-87.68 Z" fill="var(--t-teal)"/><g transform="translate(0.00,-74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-9 C-7,-15 -17,-16 -24,-12 L-24,13 C-17,9 -7,10 0,16 C7,10 17,9 24,13 L24,-12 C17,-16 7,-15 0,-9 Z"/><path d="M0,-9 L0,16"/></g></g><path d="M-87.68,-57.98 Q-74.95,-70.71 -62.23,-57.98 L-16.97,-12.73 Q-4.24,0.00 -16.97,12.73 L-62.23,57.98 Q-74.95,70.71 -87.68,57.98 L-132.94,12.73 Q-145.66,0.00 -132.94,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(-74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,22 L-12,12 C-23,4 -23,-15 -7,-21 C7,-26 21,-17 20,-3 L25,7 L20,9 L20,14 C20,18 16,19 12,18 L7,18 L7,22"/></g><circle cx="0" cy="-4" r="5" fill="var(--t-icon)"/></g><path d="M62.23,-57.98 Q74.95,-70.71 87.68,-57.98 L132.94,-12.73 Q145.66,0.00 132.94,12.73 L87.68,57.98 Q74.95,70.71 62.23,57.98 L16.97,12.73 Q4.24,0.00 16.97,-12.73 Z" fill="var(--t-navy)"/><g transform="translate(74.95,0.00) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2,-11 L-3,5 L12,5 L18,20"/><path d="M1,-7 L14,-11"/><path d="M-8,-2 A13,13 0 1 0 9,17"/></g><circle cx="6" cy="-21" r="5" fill="var(--t-icon)"/></g><path d="M-12.73,16.97 Q0.00,4.24 12.73,16.97 L57.98,62.23 Q70.71,74.95 57.98,87.68 L12.73,132.94 Q0.00,145.66 -12.73,132.94 L-57.98,87.68 Q-70.71,74.95 -57.98,62.23 Z" fill="var(--t-gold)"/><g transform="translate(0.00,74.95) scale(1.12)"><g fill="none" stroke="var(--t-icon)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,-19 L0,-3 L17,-19"/><path d="M0,-3 L0,9 L-8,23"/><path d="M0,9 L8,23"/></g><circle cx="0" cy="-17" r="5.5" fill="var(--t-icon)"/></g>`;
+setTheme(store.get('aym-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+logged=store.get('aym-portal')==='1';
+setLang(store.get('aym-lang')||'ar',false);
+route();
+})();
+</script>
+</body>
+</html>
