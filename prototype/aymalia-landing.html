@@ -410,6 +410,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 :is(.btn,.btn2,.chip,.ib,.dchat):not(:disabled):active::after{transform:scale(0);opacity:.28;transition:0s}
 :is(.btn,.btn2,.chip,.ib,.dchat):disabled::before,:is(.btn,.btn2,.chip,.ib,.dchat):disabled::after{display:none}
 @media(max-width:600px){.tabs{margin-inline:0;padding:4px}}
+/* navbar: push actions to the end, one height, one style */
+.navend{margin-inline-start:auto}
+.nav .navend .btn.sm,.nav .navend .btn2.sm{min-height:42px}
+.nav .navend .burger{width:42px;height:42px;border:0;background:var(--chipBg);color:var(--head)}
+/* tablet: compact dock, apply lives in the header */
+@media(max-width:1180px){.dock .btn{width:46px;min-height:46px;padding:0}.dock .btn span{display:none}.bubble{display:none!important}}
+@media(max-width:600px){.navend{gap:6px}.seg{padding:3px}.seg .ib{width:34px;height:34px}.nav .navend .burger{width:40px;height:40px}}
+
 @media (prefers-reduced-motion:reduce){.bbar *{transition:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r],.hart .tile{opacity:1!important;transform:none!important}}
 </style>
