@@ -585,7 +585,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
  <div class="bot"><span data-en="© 2026 Aymalia Education & Rehabilitation">© 2026 أيماليا للتعليم والتأهيل</span><span data-en="Prototype · content to be confirmed">نموذج أولي · المحتوى قابل للتعديل</span></div>
 </div></footer>
 
-<div class="dock glass"><button class="dchat" id="chatBtn" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span class="dot"></span></button><button class="btn" id="fabApply" data-open="apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-en="Apply now">قدّم الآن</span></button></div>
+<div class="dock glass"><button class="dchat" id="chatBtn" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span class="dot"></span></button></div>
 <div class="fabs">
  <button class="fb top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 </div>
@@ -794,8 +794,7 @@ $('#qc').onclick=e=>{const b=e.target.closest('button');if(!b)return;ask(K.find(
 $('#bf').onsubmit=e=>{e.preventDefault();const q=$('#bin').value.trim();if(!q)return;$('#bin').value='';const n=norm(q);let best=null,sc=0;K.forEach(it=>{const s=it.k.filter(k=>n.includes(norm(k))).length;if(s>sc){sc=s;best=it}});ask(best,q)};
 setTimeout(()=>{if(!botStarted&&!reduce){$('#bubble').textContent=T('👋 لديك سؤال؟ أنا هنا لمساعدتك','👋 Have a question? I\'m here to help');$('#bubble').hidden=false}},6000);
 $('#bubble').onclick=()=>toggleBot(true);
-/* apply fab hides over final CTA & when modal open */
-const fio=new IntersectionObserver(es=>es.forEach(e=>$('#fabApply').classList.toggle('hide',e.isIntersecting)),{threshold:.3});fio.observe($('.final'));
+
 
 setTheme(store.get('aym4-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 setLang(store.get('aym4-lang')||'ar');
